@@ -12,6 +12,7 @@ export interface Milestone {
   id: string;
   dateLabel: string;
   title: string;
+  titleEmphasis?: string;
   description: string;
   image?: string;
 }
@@ -28,7 +29,17 @@ export interface Member {
 export interface SocietyEvent {
   id: string;
   name: string;
-  date: string;
+  shortName?: string;
+  date?: string;
+  endDate?: string;
+  dateLabel?: string;
+  status?: "past" | "upcoming";
+  provisionalTitle?: boolean;
+  collaborators?: string[];
+  reach?: string;
+  notes?: string[];
+  highlightsTitle?: string;
+  resourceLinks?: { label: string; url: string }[];
   category?: string;
   shortDescription: string;
   fullDescription: string;
@@ -41,6 +52,7 @@ export interface ArchiveEntry {
   id: string;
   type: "competition" | "research" | "project" | "initiative";
   title: string;
+  category?: string;
   summary: string;
   details?: string;
   date?: string;
@@ -55,6 +67,8 @@ export interface ArchiveEntry {
 export interface ActiveProject {
   id: string;
   title: string;
+  domain?: string;
+  confidentialityNote?: string;
   summary: string;
   details?: string;
   objectives?: string[];

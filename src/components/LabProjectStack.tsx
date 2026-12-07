@@ -1,6 +1,8 @@
 import type { ActiveProject, ArchiveEntry } from "../data/types";
-import { ScrollStack, ScrollStackItem } from "./ScrollStack";
-import { ProjectCodePreview } from "./ProjectCodePreview";
+import { SideEntrance } from "./SideEntrance";
+import { LabWorkVisual } from "./LabWorkVisual";
+import "./HomeFeaturePreview.css";
+import "./LabProjectStack.css";
 
 type Work = ActiveProject | ArchiveEntry;
 export function LabProjectStack({
@@ -18,38 +20,67 @@ export function LabProjectStack({
       role="region"
       aria-label={variant === "archive" ? "Past projects" : "Current projects"}
     >
-      <ScrollStack
-        className="project-stack"
-        variant="layered"
-        itemDistance={170}
-        itemStackDistance={28}
-      >
-        {entries.map((entry) => (
-          <ScrollStackItem key={entry.id}>
-            <button
-              className="project-module project-code-card"
-              onClick={() => onSelect(entry)}
+      <div className="lab-project-flow home-feature-flow">
+        {entries.map((entry, index) => {
+          const archived = "type" in entry;
+          const domain = archived ? entry.category : entry.domain;
+          const status = archived
+            ? (entry.outcome ?? entry.type)
+            : entry.status;
+          return (
+            <SideEntrance
+              key={entry.id}
+              from={index % 2 === 0 ? "right" : "left"}
+              className="lab-project-entry"
             >
-              <ProjectCodePreview title={entry.title} />
-              <div className="project-card-copy">
-                <span className="mono project-card-accent">
-                  {"type" in entry ? entry.type : entry.status}
-                </span>
-                <h3>{entry.title}</h3>
-                <p>{entry.summary}</p>
-                {"type" in entry && (entry.date || entry.outcome) && (
-                  <p className="project-card-meta mono">
-                    {[entry.date, entry.outcome].filter(Boolean).join(" · ")}
-                  </p>
-                )}
-                <span className="project-card-accent">
-                  {"type" in entry ? "Inspect work" : "Inspect project"} ↗
-                </span>
-              </div>
-            </button>
-          </ScrollStackItem>
-        ))}
-      </ScrollStack>
+              <button
+                className="home-feature-card lab-work-card"
+                aria-haspopup="dialog"
+                onClick={() => onSelect(entry)}
+              >
+                <div className="home-feature-content">
+                  <div
+                    className="home-feature-preview lab-work-preview"
+                    aria-hidden="true"
+                  >
+                    <div className="feature-preview-window">
+                      <div className="feature-window-header">
+                        <span className="feature-window-dots">
+                          <i />
+                          <i />
+                          <i />
+                        </span>
+                        <span className="mono">
+                          {archived ? "Completed work" : "Research in progress"}
+                        </span>
+                      </div>
+                      <div className="feature-window-body">
+                        <span className="feature-window-rule" />
+                        <p className="feature-window-heading">
+                          {archived ? status : domain?.split(",")[0]}
+                        </p>
+                        <LabWorkVisual work={entry} />
+                      </div>
+                    </div>
+                  </div>
+                  <div className="home-feature-details">
+                    <div className="home-feature-label mono">{status}</div>
+                    <h3>{entry.title}</h3>
+                    {domain && <p className="lab-work-domain mono">{domain}</p>}
+                    <p className="lab-work-summary">{entry.summary}</p>
+                    {archived && entry.date && (
+                      <p className="lab-work-date mono">{entry.date}</p>
+                    )}
+                    <span className="text-link lab-work-open">
+                      View details <span aria-hidden="true">↗</span>
+                    </span>
+                  </div>
+                </div>
+              </button>
+            </SideEntrance>
+          );
+        })}
+      </div>
     </div>
   );
 }

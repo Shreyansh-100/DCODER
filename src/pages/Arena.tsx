@@ -1,17 +1,11 @@
 import { useState } from "react";
 import { events } from "../data/events";
-import { safeLink, type SocietyEvent } from "../data/types";
-import { Dialog } from "../components/Dialog";
-import { ScrollStack, ScrollStackItem } from "../components/ScrollStack";
-import { Empty, Reveal } from "../components/Reveal";
+import type { SocietyEvent } from "../data/types";
+import { EventRecord } from "../components/EventRecord";
+import { EventCollection } from "../components/EventCollection";
+import "./Arena.css";
+import { Empty } from "../components/Reveal";
 import { DecryptedText } from "../components/DecryptedText";
-const date = (iso: string) =>
-  new Date(iso).toLocaleDateString("en-GB", {
-    day: "numeric",
-    month: "long",
-    year: "numeric",
-    timeZone: "UTC",
-  });
 export default function Arena() {
   const [selected, setSelected] = useState<SocietyEvent | null>(null);
   const [filter, setFilter] = useState("All events");
@@ -19,9 +13,13 @@ export default function Arena() {
     "All events",
     ...new Set(events.map((e) => e.category).filter((c): c is string => !!c)),
   ];
-  const entries = [...events]
-    .filter((e) => filter === "All events" || e.category === filter)
-    .sort((a, b) => b.date.localeCompare(a.date));
+  const entries = events.filter(
+    (event) => filter === "All events" || event.category === filter,
+  );
+  const upcoming = entries.filter((event) => event.status === "upcoming");
+  const past = entries
+    .filter((event) => event.status !== "upcoming")
+    .sort((a, b) => (b.date ?? "").localeCompare(a.date ?? ""));
   return (
     <>
       <section className="page-hero arena-hero">
@@ -57,117 +55,50 @@ export default function Arena() {
       <section className="section event-section">
         <div className="archive-toolbar">
           <h2>
-            Event archive<span className="blue">.</span>
+            Events &amp; initiatives<span className="blue">.</span>
           </h2>
-          <div role="group" aria-label="Filter events">
-            {categories.map((category) => (
-              <button
-                key={category}
-                aria-pressed={filter === category}
-                onClick={() => setFilter(category)}
-              >
-                {category}
-              </button>
-            ))}
-          </div>
+          <label className="arena-filter">
+            <span className="mono">Category</span>
+            <select
+              aria-label="Filter events by category"
+              value={filter}
+              onChange={(event) => setFilter(event.target.value)}
+            >
+              {categories.map((category) => (
+                <option key={category} value={category}>
+                  {category}
+                </option>
+              ))}
+            </select>
+          </label>
         </div>
-        {entries.length ? (
-          <ScrollStack className="arena-stack" itemDistance={70}>
-            {Array.from(
-              { length: Math.ceil(entries.length / 2) },
-              (_, group) => (
-                <ScrollStackItem key={group}>
-                  <div className="event-grid">
-                    {entries.slice(group * 2, group * 2 + 2).map((event, i) => (
-                      <Reveal
-                        key={event.id}
-                        className={i % 3 === 0 ? "event-wide" : ""}
-                      >
-                        <button
-                          className="event-card"
-                          onClick={() => setSelected(event)}
-                        >
-                          <div className="event-card-image">
-                            {event.coverImage && (
-                              <img
-                                src={event.coverImage}
-                                alt=""
-                                loading="lazy"
-                              />
-                            )}
-                            <h3>
-                              {event.name}
-                              <span className="blue" aria-hidden="true">
-                                ↗
-                              </span>
-                            </h3>
-                          </div>
-                          <div className="event-meta mono">
-                            <span>{event.category ?? "EVENT"}</span>
-                            <time dateTime={event.date}>
-                              {date(event.date)}
-                            </time>
-                          </div>
-                          <p>{event.shortDescription}</p>
-                        </button>
-                      </Reveal>
-                    ))}
-                  </div>
-                </ScrollStackItem>
-              ),
-            )}
-          </ScrollStack>
-        ) : (
-          <Empty
-            label="EVENT ARCHIVE / NO VERIFIED ENTRIES YET"
-            title="The next event belongs here."
-          >
-            Event names, dates, photos and details are awaiting official
-            records. Once supplied, they will be published here.
+        {upcoming.length > 0 && (
+          <section className="event-collection" data-event-state="upcoming">
+            <div className="event-collection-heading">
+              <h3>
+                Upcoming events<span className="blue">↗</span>
+              </h3>
+              <p>Programme titles are provisional. Dates will be announced.</p>
+            </div>
+            <EventCollection entries={upcoming} onSelect={setSelected} />
+          </section>
+        )}
+        {past.length > 0 && (
+          <section className="event-collection" data-event-state="past">
+            <div className="event-collection-heading">
+              <h3>Past events &amp; initiatives</h3>
+            </div>
+            <EventCollection entries={past} onSelect={setSelected} />
+          </section>
+        )}
+        {!entries.length && (
+          <Empty label="EVENTS" title="No events in this category.">
+            Choose another category to explore our events and initiatives.
           </Empty>
         )}
       </section>
       {selected && (
-        <Dialog
-          title="THE ARENA / EVENT RECORD"
-          onClose={() => setSelected(null)}
-        >
-          <article className="event-detail">
-            {selected.coverImage && (
-              <img src={selected.coverImage} alt={selected.name} />
-            )}
-            <time className="mono blue" dateTime={selected.date}>
-              {date(selected.date)}
-            </time>
-            <h2>{selected.name}</h2>
-            <p>{selected.fullDescription}</p>
-            {selected.highlights && (
-              <ul>
-                {selected.highlights.map((h) => (
-                  <li key={h}>{h}</li>
-                ))}
-              </ul>
-            )}
-            {selected.gallery?.map((src, i) => (
-              <img
-                key={src}
-                src={src}
-                alt={`${selected.name} gallery photo ${i + 1}`}
-                loading="lazy"
-              />
-            ))}
-            {safeLink(selected.websiteUrl) && (
-              <a
-                className="button"
-                href={safeLink(selected.websiteUrl)}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                Visit event website ↗
-              </a>
-            )}
-          </article>
-        </Dialog>
+        <EventRecord event={selected} onClose={() => setSelected(null)} />
       )}
     </>
   );

@@ -237,3 +237,115 @@ Build/type checks passed. DOM/animation instrumentation at 390px and 1440px veri
 ## Updated faculty folder
 
 Added `ref/faculty/11.jpg` and `22.jpg` as Faculty 06 and Faculty 07, with editable role/biography fields and explicit source-file comments. Refreshed all seven deployable faculty image copies from the updated local directory. The horizontal carousel still shows three cards at a time and cycles through all seven records. Build/type checks passed. DOM checks at 390px and 1440px verified the count, three-card visibility, wraparound, both new supplied images, expanded placeholder content and no horizontal overflow. Screenshot/security checks remain deferred.
+
+## Lab side entrances and public GlowCursor
+
+Both Lab sections now use the same shared `SideEntrance` helper as Home. All nine cards enter alternately from the right and left over 900ms and settle in separate normal-flow rows. There is no pinning, overlap or inner scrollport. Desktop alignment alternates; mobile cards center. Existing code-window previews, amber archive/blue-green current palettes and expanded records are preserved.
+
+The public React Bits GlowCursor source replaces the mounted Arc cursor, using the requested color, intensity, width, linger, glow, click burst and dark theme. A capped-resolution low-quality simulation limits GPU work. The overlay follows open dialogs into the browser top layer, stops when idle, preserves the native pointer and pauses the background shader while active. Touch, reduced motion, forced colors, inputs and selected text suppress the effect.
+
+Production build/type checks passed. DOM/animation checks at 390px and 1440px verified all nine Lab entrance directions, final opacity/transform, stable document positions, separation, distinct palettes, no horizontal overflow and the final record dialog. Reduced-motion cards appeared immediately. WebGL checks verified an active, error-free cursor context, one overlay per route, input exclusion, touch/reduced-motion/forced-color disabling, active overlay inside a project dialog, idle sleep and return to the body after closing. No browser page errors occurred. Screenshots, security checks and final performance profiling remain deferred as requested; this pass does not claim visual or performance acceptance.
+
+## Repeatable bidirectional side motion
+
+Home and both Lab sections now derive side offset and opacity from viewport position instead of playing a once-only timed entrance. Cards arrive from their alternating sides, remain still in a central reading area, then retreat toward the same side as they leave either viewport edge. Reversing the scroll reverses the effect on every pass. Normal document positions, palettes and record controls remain unchanged. Passive scroll events schedule at most one update per frame per nearby card; IntersectionObserver suspends off-screen updates and ResizeObserver refreshes geometry after layout changes. Keyboard-focused cards stay fully visible and reduced motion removes the effect.
+
+Production build/type checks passed. DOM checks at 390px and 1440px on Home and Lab verified repeated downward/upward passes, reversible offsets and opacity, alternating sides, a fully settled reading area, stable document positions and no horizontal overflow. Reduced motion, runtime preference changes and keyboard visibility passed with no browser page errors. Screenshots, security checks and final performance profiling remain deferred.
+
+## Supplied Our DNA timeline
+
+Replaced placeholder history with the user's seven milestones (2018, 2019, 2020, 2022, 2025, 2026 and Present), preserving the supplied titles and descriptions. History now lives directly in `src/data/history.ts` independently of the demo flag. The section heading reads “The Journey So Far”; the alternating desktop layout and single-column mobile layout remain.
+
+Production build/type checks passed. DOM checks at 1440px and 390px confirmed all seven ordered dates/titles, populated descriptions, removal of placeholder timeline images, alternating desktop alignment, mobile alignment and no horizontal overflow. Screenshot/security checks remain deferred.
+
+## Uiverse cards for the timeline
+
+Adapted the user-supplied ilkhoeri terminal card into a scoped `TimelineCard` component for all seven milestones. The frosted outer frame, inset terminal, original pink command accent, eight-second stepped typing, blinking caret and clipboard morph remain. Full milestone headings/descriptions stay readable while the decorative command animates. Copy buttons support mouse and keyboard with actual clipboard text, success feedback and a meaningful failure message. Source/license comments and third-party notices are retained. Desktop left/right alignment and mobile flow remain.
+
+Production build/type checks passed. DOM/interaction checks at 1440px, 390px and 360px verified all seven cards, dates, alternating/single-column alignment, frame styling, contained text, no horizontal overflow, first/last clipboard content, keyboard activation, clipboard failure feedback and reduced-motion behavior. A normal-motion check verified the eight-second typing animation runs in view and pauses off-screen. Screenshot/security checks remain deferred.
+
+## Home CRT above the wordmark
+
+Moved the computer above D_CODER in the left hero column, with the introduction in the right column. Its box is now 320×220px on desktop and 280×190px on mobile; the canvas uses the full compact box. Centered the brand composition, adjusted responsive wordmark sizing, and split the introduction into three readable paragraphs while fixing its run-on punctuation. Mobile stacks the introduction beneath the brand.
+
+Production build/type checks passed. DOM geometry checks at 360, 390, 700, 768, 1000, 1440 and 1920px verified the computer stays above the wordmark, desktop copy is on the right, mobile copy is below, the canvas fits, and there is no horizontal overflow. The terminal opened and closed at 390px and 1440px with no page errors. Screenshot/security checks remain deferred.
+
+## Home introduction alignment and wordmark refinement
+
+Lowered the desktop introduction so its first paragraph begins at the same height as the D_CODER wordmark, using the computer's shared height/gap variables. Mobile retains natural stacked spacing. Refined the wordmark with a 650 font weight, tighter tracking, a blue underscore with restrained glow, and a smaller blue period. White letterforms, accessible name and decrypt animation remain.
+
+Build/type checks passed. DOM checks at 360, 390, 700, 768, 1000, 1440 and 1920px confirmed desktop title/copy alignment, mobile flow, contained wordmark, blue accents and no horizontal overflow. Normal-motion decrypt completion and the accessible name passed without page errors. Screenshot/security checks remain deferred.
+
+## Content-specific Home illustrations and six-line descriptions
+
+Replaced each Home card's generic board preview with a distinct original SVG illustration matching its topic: connected learning, technical events, research/prototyping and peer collaboration. The collaboration scene uses supplied council photos. Retained the inset-window design, card titles, four destination links and existing alternating scroll effect. Replaced long descriptions with six concise, intentionally broken lines each; all text remains visible without clamping or truncation.
+
+Build/type checks passed. DOM checks at 320, 360, 390, 700, 768, 1000, 1440 and 1920px confirmed all four illustrations are visible and contained, every description renders exactly six lines, and no horizontal overflow occurs. All three photo assets loaded, the four destination URLs remain correct, and no page errors occurred. Screenshot/security checks remain deferred.
+
+## Flowing Home card paragraphs and portrait-free Culture art
+
+Replaced the Culture portraits with an original SVG composition of a shared laptop, conversation bubbles, two collaborating pointers and a coffee cup. Removed the Home preview's council/photo dependency. Rewrote all four descriptions as complete, connected paragraphs and removed manual line breaks. Copy stays concise while explaining each destination more naturally.
+
+Build/type checks passed. DOM checks verified complete paragraphs without forced breaks/clamping and a Culture SVG without photo elements. Final copy wraps naturally to six lines per card at 1440px and nine at 390px, without overflow; earlier 320px/768px checks also passed. Screenshot/security checks remain deferred.
+
+## Supplied Lab research initiatives
+
+Replaced the current-project placeholders with the two user-supplied research initiatives in `src/data/projects.ts`, independent of the demo flag. Cards show concise summaries, supplied domains and statuses. Expanded views preserve the fuller research descriptions as separate paragraphs and the first project's confidentiality note. “Intended Patent Filing” remains an intention, with no claim of a completed filing or granted patent. No proprietary architecture, contributor names, technologies or project links were invented. Existing archive records and alternating card motion remain.
+
+Build/type checks passed. DOM/interaction checks at 390px and 1440px verified two current cards, five unchanged archive cards, titles/domains/statuses, both expanded descriptions, the first project's confidentiality note, absence of placeholder links in the new records, working archive expansion and no horizontal overflow/page errors. Screenshot/security checks remain deferred.
+
+## Supplied completed-work achievements
+
+Replaced the five completed-work placeholders with India AI Impact Summit, YUVAi, NeurIPS 2025, ICML 2026 and Hack for Delhi in `src/data/archive.ts`, independently of the demo flag. Cards display concise summaries, supplied categories and recognition; expanded views retain the full supplied descriptions and prominently show recognition. Archive category text retains the warm palette. No paper titles, authors, dates beyond supplied titles, source URLs, DOIs, images or contributor names were invented.
+
+Build/type checks passed. DOM/interaction checks at 390px and 1440px verified all five titles/categories/recognition labels and expanded descriptions, absence of placeholder links/images, both current research records remaining present, the first current project's patent-intent/confidentiality text, and no overflow/page errors. Screenshot/security checks remain deferred.
+
+## Lab surfaces and expanded record redesign
+
+Replaced muddy brown/teal card surfaces with lighter warm graphite/brass for completed work and cool slate/blue for current research. Matching code-window tones preserve the selected Aura card composition. Recognition now appears once near each archive card's title rather than repeating a generic type and result.
+
+Moved expanded records into `WorkRecord.tsx`: a wider editorial header with category/domain, white/accent title and a prominent recognition or research-status column; original SVG illustrations for achievements, publications, public systems scope and prediction uncertainty; and a separate narrative area. The first research project's confidentiality statement has its own footer section. The two research status clauses remain separate and accurate. Supplied text and support for optional images, contributors, abstracts, venues, DOI, objectives, technologies, collaboration and safe source links remain. Dialogs now use the actual record heading as their accessible name; other dialog callers retain their existing labels.
+
+Build/type checks passed. DOM/interaction checks at 390px, 768px and 1440px verified distinct computed surface/window/accent palettes, all seven correctly labelled records, four appropriate visual variants, supplied descriptions/statuses, confidentiality, responsive column changes, full title containment, internal scrolling with a visible close control, background scroll locking and restoration, and both close-button/Escape dismissal without page errors or horizontal overflow. A normal-motion keyboard open/Escape-close check passed. Screenshot/security checks and final performance profiling remain deferred as requested.
+
+## Home-style Lab cards with retro expanded records
+
+Collapsed Lab cards now reuse Home's card, illustration-window, heading, paragraph and responsive split-layout styles. Both work sections use neutral gray surfaces with blue accents, retain their supplied content and alternate side motion, and open the full record from an accessible button. The prior HTML-code preview is replaced by the record's appropriate illustration within the same Home-style inset window.
+
+Expanded records retain all details and use a retro-futuristic console treatment: blue hairline framing, sharper corners, mono status/section headings, quiet grid/scanline textures limited to artwork, white/blue titles and a separate intellectual-property section. Decorative textures are static; no extra animation loop or renderer was introduced.
+
+Build/type checks passed. DOM comparisons at 390px, 768px and 1440px confirmed all seven Lab cards match Home's computed surface, radius, border, heading size/line height and responsive layout. All illustrations remained visible. All seven expanded records passed full-content/confidentiality checks, actual-heading accessible names, blue title emphasis, grid/mono styling, contained layouts, internal scrolling with a visible close control and Escape dismissal, without page errors or horizontal overflow. Screenshot/security checks remain deferred.
+
+## Lab light stays visible
+
+Removed the guardian-dependent light visibility gate, opacity transition and Lab shader introduction. The light now renders immediately during the Lab robot's walk and remains visible afterward. Boot/modal/cursor performance pausing remains; other pages retain their existing shader introduction. Removed the now-unused Lab entrance marker/state.
+
+Build/type checks passed. A rendered-browser DOM/WebGL-uniform check confirmed full intro values while the guardian remained mounted, opacity 1 with a 0-second transition, and continued visibility after the robot was dismissed. Screenshot/security checks remain deferred.
+
+## Supplied Arena events with placeholder images
+
+Replaced event fixtures with six past initiatives and two upcoming programmes, independent of the demo flag. Added separate upcoming/archive collections and a responsive category selector for the eight supplied categories. Expanded records include full descriptions, reach where supplied, collaborators, competition/training/focus lists, and the supplied report/photo-folder links. Existing blurred-image/title composition and native-window scroll stack remain.
+
+Dates retain supplied precision: 2019/2020/2026 are shown as years, Code to School says “Documented by 2020”, HPC-AMS shows 6–17 October 2025, and upcoming events have no fabricated date. Upcoming titles are visibly provisional. The annual report confirms the HPC dates and C-DAC Pune partnership; additional institutional involvement remains pending. No MIT identity, name, logo or confirmed sponsorship claim was added; a generic sponsorship-pending note remains. The terminal events command uses the same date labels and marks provisional titles.
+
+Following the user's steering, all eight covers use original abstract SVG placeholders. Downloaded recruitment photos are outside public assets and not referenced by the page; only the supplied external album link is retained.
+
+Build/type checks passed. DOM/interaction checks at 390px and 1440px verified 6 past/2 upcoming cards, precise date labels without invented January dates, loaded SVG covers, all eight expanded records, supplied topic lists/source links/pending notes, all eight category filters, and no overflow/page errors. Screenshots/security checks remain deferred.
+
+## Subtle site-wide size reduction
+
+Reduced major headings, card widths, preview heights, profile-carousel cards, section padding and expanded-record widths by approximately 4–5%. Home/Lab cards still share their layout; the computer/wordmark/introduction alignment uses the same shared dimensions. Carousels measure their smaller cards normally. The wide-screen content limit is slightly narrower. Body text retains a 16px floor where previously present; metadata, navigation and touch controls were not scaled down. No CSS page zoom, content truncation or copy changes were introduced.
+
+Build/type checks passed. DOM/interaction checks at 390px and 1440px covered all five pages, intact supplied records, smaller card bounds, Home title/copy alignment, readable body sizing, student/faculty profile expansion, Arena and Lab expanded records, terminal opening/closing and no horizontal overflow/page errors. Faculty count was checked against the current user-edited roster. Screenshot/security checks remain deferred.
+
+## Translucent expanded-card backgrounds
+
+All non-terminal dialogs now share a slightly translucent dark surface and toolbar with a softly blurred, lighter page backdrop. Arena and Lab record tints use alpha colors, including Lab's artwork panel. Transparency applies to backgrounds rather than the whole dialog, keeping text and images opaque. Reduced-transparency preferences restore solid surfaces. No additional animation loop or nested backdrop blur was added.
+
+Build/type checks passed. DOM/interaction checks covered student, faculty, Arena and Lab expanded cards: computed alpha surfaces/toolbars, full content opacity, backdrop blur, contained layouts and Escape closing. The CRT terminal retains its original black surface. Screenshot/security checks remain deferred.
+
+## Neutral gray expanded cards
+
+Replaced expanded-card blue surfaces, frames, highlights and notes with neutral gray/white while retaining slight background transparency. Shared profile dialogs use gray accents; Lab illustrations use gray through scoped variables, and Arena's abstract SVG covers are desaturated only in expanded views. Main page/card accents remain unchanged. Text/photos stay opaque and reduced-transparency fallback colors are neutral.
+
+Build/type checks passed. DOM/interaction checks on student, faculty, Arena and Lab records confirmed equal RGB channels with alpha below 1 for surfaces/toolbars, gray scoped accents, gray Lab title emphasis, desaturated Arena placeholder artwork and functional dismissal. Screenshot/security checks remain deferred.

@@ -6,17 +6,13 @@ import { useLocation } from "react-router-dom";
 export function SiteLightRays() {
   const reduced = useReducedMotion();
   const location = useLocation();
-  const [labReady, setLabReady] = useState<string | null>(null);
   const [paused, setPaused] = useState(false);
-  const awaitingGuardian =
-    location.pathname === "/projects" && !reduced && labReady !== location.key;
   useEffect(() => {
     const update = () => {
-      setPaused(!!document.querySelector("dialog[open], .boot, .guardian"));
-      setLabReady(
-        document.querySelector('.lab-hero[data-entrance="complete"]')
-          ? location.key
-          : null,
+      setPaused(
+        !!document.querySelector(
+          'dialog[open], .boot, .glow-cursor[data-active="true"]',
+        ),
       );
     };
     const observer = new MutationObserver(update);
@@ -24,17 +20,13 @@ export function SiteLightRays() {
       childList: true,
       subtree: true,
       attributes: true,
-      attributeFilter: ["open", "data-entrance"],
+      attributeFilter: ["open", "data-active"],
     });
     update();
     return () => observer.disconnect();
-  }, [location.key]);
+  }, []);
   return (
-    <div
-      className="site-light-rays"
-      data-awaiting-guardian={awaitingGuardian ? "" : undefined}
-      aria-hidden="true"
-    >
+    <div className="site-light-rays" aria-hidden="true">
       <LightRays
         raysOrigin="top-right"
         raysColor="#ffffff"
@@ -53,8 +45,8 @@ export function SiteLightRays() {
         cursorShadow={false}
         clickPulse={false}
         maxDevicePixelRatio={1}
-        intro={!reduced}
-        paused={paused || awaitingGuardian}
+        intro={!reduced && location.pathname !== "/projects"}
+        paused={paused}
       />
     </div>
   );

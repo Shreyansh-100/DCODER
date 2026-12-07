@@ -1,6 +1,6 @@
 import { lazy, Suspense, useState } from "react";
 import { Link } from "react-router-dom";
-import { HomeFeatureEntrance } from "../components/HomeFeatureEntrance";
+import { SideEntrance } from "../components/SideEntrance";
 import { DecryptedText } from "../components/DecryptedText";
 import {
   HomeFeaturePreview,
@@ -15,9 +15,24 @@ export default function Home() {
       <section className="home-hero">
         <div className="hero-layout">
           <div className="hero-copy">
+            <Suspense
+              fallback={
+                <div className="computer computer-fallback mono">
+                  <span role="status">Loading…</span>
+                </div>
+              }
+            >
+              <Computer onOpen={() => setTerminal(true)} paused={terminal} />
+            </Suspense>
             <h1 className="hero-title" aria-label="D_CODER">
-              <DecryptedText text="D_CODER" />
-              <span className="hero-period">.</span>
+              <DecryptedText text="D" />
+              <span className="hero-join">
+                <DecryptedText text="_" />
+              </span>
+              <DecryptedText text="CODER" />
+              <span className="hero-period" aria-hidden="true">
+                .
+              </span>
             </h1>
             <p
               className="hero-tagline"
@@ -32,15 +47,6 @@ export default function Home() {
             </p>
           </div>
           <div className="hero-side">
-            <Suspense
-              fallback={
-                <div className="computer computer-fallback mono">
-                  <span role="status">Loading…</span>
-                </div>
-              }
-            >
-              <Computer onOpen={() => setTerminal(true)} paused={terminal} />
-            </Suspense>
             <div className="home-opening-copy">
               <p>
                 <DecryptedText
@@ -50,7 +56,13 @@ export default function Home() {
               </p>
               <p>
                 <DecryptedText
-                  text="We’re D_CODER, the student technical society at Delhi Technological University. Explore our collective,We work across the spectrum of research and innovation, from top-tier publications and patents to open-source projects, startups, and industry-driven initiatives"
+                  text="We’re D_CODER, the student technical society at Delhi Technological University."
+                  multiline
+                />
+              </p>
+              <p>
+                <DecryptedText
+                  text="We work across the spectrum of research and innovation, from top-tier publications and patents to open-source projects, startups, and industry-driven initiatives."
                   multiline
                 />
               </p>
@@ -64,7 +76,7 @@ export default function Home() {
             label: "OUR DNA",
             kind: "dna",
             title: "Curiosity is our source code.",
-            copy: "We are a collective of thinkers, developers, and creators who believe technology is more than just lines of code. We question the ordinary, experiment with the unknown, and turn ambitious ideas into reality. At D_CODER, learning has no boundaries, innovation is a habit, and building together is what drives us forward.",
+            copy: "D_CODER brings together curious students who want to explore technology and build something meaningful. We learn across disciplines, share what we discover and test ideas through collaboration. Our community is shaped by people who ask questions, try things out and make room for others to do the same.",
             to: "/about",
             action: "Discover our DNA",
           },
@@ -72,28 +84,28 @@ export default function Home() {
             label: "THE ARENA",
             kind: "arena",
             title: "Bring your next big question.",
-copy: "From hands-on workshops and build nights to hackathons, coding challenges, and technical discussions, our events bring curious minds together to explore, experiment, and create. Discover new technologies, challenge your abilities, exchange ideas with fellow developers, and find a reason to build something you have never built before. Whether you are writing your first line of code or pushing the boundaries of what you already know, there is always something new to discover.",
-to: "/events",
+            copy: "Workshops, hackathons and coding challenges give our community a place to learn by doing. The Arena brings students together to explore new tools, exchange ideas and tackle problems as a team. Whether you are writing your first program or testing a new skill, there is room to take part and find your next challenge.",
+            to: "/events",
             action: "Step into the Arena",
           },
           {
             label: "THE LAB",
             kind: "lab",
-           title: "Ideas become working things.",
-  copy: "We take curiosity beyond the classroom through research, experimentation, and real-world development. From authoring research papers and attending technical conferences to exploring patentable innovations and building impactful projects, we turn ambitious ideas into meaningful contributions. Discover our research endeavours, ongoing experiments, and collaborative initiatives as we push the boundaries of technology and explore what comes next.",
-  to: "/projects",
+            title: "Ideas become working things.",
+            copy: "The Lab turns questions into research, experiments and working prototypes. We explore scientific computing, open-source development and ideas for publications, patents and startups. Follow the work taking shape, understand the choices behind it and find a project you would like to help build.",
+            to: "/projects",
             action: "Explore the Lab",
           },
           {
-  label: "THE CULTURE",
-  kind: "collective",
-  title: "Come for the code. Stay for the people.",
-  copy: "Some of the best lessons happen outside classrooms, between late-night debugging sessions, spontaneous conversations and ideas scribbled on whiteboards. We believe in growing together, sharing what we know, learning from our failures and celebrating each other's wins. Beyond technology, D_CODER is about finding your people, forging lasting connections and creating memories that outlive your college years.",
-  to: "/about",
-  action: "Meet the minds behind it all",
-},
+            label: "THE CULTURE",
+            kind: "collective",
+            title: "Come for the code. Stay for the people.",
+            copy: "The conversations between projects matter as much as the work itself. From late-night debugging sessions to sharing advice and celebrating small wins, we make space for people to learn together. D_CODER is a place to ask for help, offer what you know and build friendships that stay with you beyond university.",
+            to: "/about",
+            action: "Meet the minds behind it all",
+          },
         ].map((card, index) => (
-          <HomeFeatureEntrance
+          <SideEntrance
             key={card.label}
             from={index % 2 === 0 ? "right" : "left"}
           >
@@ -103,14 +115,14 @@ to: "/events",
                 <div className="home-feature-details">
                   <div className="home-feature-label mono">{card.label}</div>
                   <h2>{card.title}</h2>
-                  <p>{card.copy}</p>
+                  <p className="home-feature-copy">{card.copy}</p>
                   <Link className="text-link" to={card.to}>
                     {card.action} <span>↗</span>
                   </Link>
                 </div>
               </section>
             </div>
-          </HomeFeatureEntrance>
+          </SideEntrance>
         ))}
       </div>
       {terminal && (

@@ -7,6 +7,7 @@ import { MemberProfile } from "../components/MemberProfile";
 import { Empty, Reveal } from "../components/Reveal";
 import { CouncilCarousel } from "../components/CouncilCarousel";
 import { DecryptedText } from "../components/DecryptedText";
+import { TimelineCard } from "../components/TimelineCard";
 export default function OurDNA() {
   const [selected, setSelected] = useState<Member | null>(null);
   return (
@@ -43,9 +44,9 @@ export default function OurDNA() {
         </div>
         <Reveal>
           <h2>
-            Every collective
+            The Journey
             <br />
-            has a <span className="muted">beginning.</span>
+            <span className="muted">So Far</span>
           </h2>
         </Reveal>
         <div
@@ -54,14 +55,7 @@ export default function OurDNA() {
           {history.length ? (
             history.map((item) => (
               <Reveal key={item.id} className="timeline-entry">
-                <article>
-                  <span className="mono blue">{item.dateLabel}</span>
-                  <h3>{item.title}</h3>
-                  <p>{item.description}</p>
-                  {item.image && (
-                    <img src={item.image} alt={item.title} loading="lazy" />
-                  )}
-                </article>
+                <TimelineCard milestone={item} />
               </Reveal>
             ))
           ) : (

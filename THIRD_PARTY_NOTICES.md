@@ -38,6 +38,8 @@ SOFTWARE.
 
 ## Latest public React Bits adaptations
 
+`src/components/reactbits/GlowCursor.jsx` and `.css` adapt the public source at https://reactbits.dev/r/GlowCursor-JS-CSS.json under the full MIT + Commons Clause licence above. The original fluid simulation, bloom and click bursts are retained. Local adaptations cap rendering resolution, use the low-quality simulation preset, stop on idle/hidden states, preserve text inputs and selection, and clean up context loss. `SiteGlowCursor.tsx` disables it for touch/reduced motion/forced colors and moves the overlay into open dialogs. No React Bits Pro source is used.
+
 `src/components/reactbits/LightRays.jsx` and `.css` originate from https://reactbits.dev/r/LightRays-JS-CSS.json . Local changes add overlay pausing and a smaller pixel budget. `ScrollStack.jsx` and `.css` originate from https://reactbits.dev/r/ScrollStack-JS-CSS.json ; class names are prefixed to coexist with the native-window stack. Both are used as website components under the full MIT + Commons Clause licence above.
 
 `CouncilCarousel.tsx` now adapts the cylindrical positioning, critical spring (118), sampled release velocity and snapping from the inspected https://reactbits.dev/r/CircularCarousel-TS-CSS.json source. It retains the existing semantic member-card faces and dossier callback, bounded momentum, flat cards and no wheel interception or autoplay. The full licence above applies to this adaptation as well. No React Bits Pro source is used.
@@ -62,3 +64,17 @@ Permission is hereby granted, free of charge, to any person obtaining a copy of 
 The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
 
 THE SOFTWARE IS PROVIDED “AS IS”, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+## Uiverse timeline card — ilkhoeri
+
+Source: https://uiverse.io/ilkhoeri/smooth-quail-87 . HTML/CSS supplied by the user; adapted in `src/components/TimelineCard.tsx` and `TimelineCard.css`.
+
+MIT License
+
+Copyright (c) ilkhoeri (ilkhoeri)
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.

@@ -2,7 +2,7 @@ import { useEffect, useRef, useState, type FormEvent } from "react";
 import { Dialog } from "../components/Dialog";
 import { CloudEngine, cannedReply, type Message } from "./engines";
 import { council } from "../data/council";
-import { events } from "../data/events";
+import { events, eventDateLabel } from "../data/events";
 import { projects } from "../data/projects";
 
 const localReplies = new Map<string, string>([
@@ -23,7 +23,7 @@ const localReplies = new Map<string, string>([
   [
     "events",
     events.length
-      ? `Events:\n${events.map((e) => `${e.date} / ${e.name} / ${e.category ?? "Event"}`).join("\n")}`
+      ? `Events:\n${events.map((e) => `${e.status === "upcoming" ? "Upcoming · " : ""}${eventDateLabel(e)} / ${e.name}${e.provisionalTitle ? " (provisional)" : ""} / ${e.category ?? "Event"}`).join("\n")}`
       : "Official event records are still pending.",
   ],
   [

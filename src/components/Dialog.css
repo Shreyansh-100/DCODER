@@ -1,0 +1,29 @@
+/* Translucent record surfaces preserve fully opaque text and media. */
+.dialog:not(.terminal) {
+  --accent: #d6d6d6;
+  background: var(--dialog-surface, #232323d1);
+}
+.dialog:not(.terminal)::backdrop {
+  background: #05050573;
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
+.dialog:not(.terminal) > .dialog-title {
+  background: #1d1d1db3;
+}
+.dialog:not(.terminal) .dossier > img {
+  background: #ffffff05;
+}
+@media (prefers-reduced-transparency: reduce) {
+  .dialog:not(.terminal) {
+    background: #232323;
+  }
+  .dialog:not(.terminal) > .dialog-title {
+    background: #1d1d1d;
+  }
+  .dialog:not(.terminal)::backdrop {
+    background: #050505c9;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}

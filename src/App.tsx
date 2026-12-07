@@ -3,7 +3,7 @@ import { NavLink, Link, Route, Routes, useLocation } from "react-router-dom";
 import { motion } from "motion/react";
 import { useReducedMotion } from "./components/hooks";
 import { Boot } from "./components/Boot";
-import { ArcCursor } from "./components/ArcCursor";
+import { SiteGlowCursor } from "./components/SiteGlowCursor";
 import { SiteLightRays } from "./components/SiteLightRays";
 import { SmoothScrolling } from "./components/SmoothScrolling";
 import { society } from "./data/society";
@@ -186,7 +186,7 @@ export default function App() {
         </footer>
       </div>
       <Boot />
-      <ArcCursor />
+      <SiteGlowCursor />
     </>
   );
 }

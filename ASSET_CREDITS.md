@@ -54,3 +54,21 @@ The updated local `ref/student-council` also supplies `Treasurer.jpg` and `Joint
 The four Home feature cards adapt the user's supplied HTML reference from https://www.aura.build/component/22241D . The inset interface window, header dots, preview panel and content hierarchy are rebuilt in project-native CSS with the existing D_CODER fonts, gray surfaces and cyan accents. Destination-specific preview compositions use existing council images and event/project records. No new external images, icon packages or animation libraries were added.
 
 The updated local faculty folder also supplies `11.jpg` and `22.jpg`, copied unchanged to `public/assets/faculty/faculty-06.jpg` and `faculty-07.jpg`. Both are mapped explicitly in `src/data/faculty.ts`; no identities were inferred from the photographs.
+
+## Uiverse timeline card
+
+Timeline cards adapt the HTML/CSS supplied by the user from https://uiverse.io/ilkhoeri/smooth-quail-87 by ilkhoeri (MIT). Author/license comments are retained at the top of `src/components/TimelineCard.tsx` and `TimelineCard.css`. The frosted frame, terminal header, clipboard morph, pink command accent and eight-second stepped typing effect are preserved. Local changes scope class names, populate the seven supplied milestones, wrap readable long-form content, implement clipboard copying and disable/pause decorative motion for reduced motion, hidden tabs and off-screen cards.
+
+## Content-specific Home illustrations
+
+The latest Home card previews retain the user-selected Aura-inspired window frame but replace the former generic boards with original inline SVG compositions: a connected idea network (Our DNA), workshop/challenge/hackathon progression (The Arena), a research sheet and wireframe prototype (The Lab), and a collaboration scene (The Culture). The Culture scene depicts a shared laptop, conversation bubbles and collaborative cursors, without portraits. No stock or generated photographs were added.
+
+## Lab record illustrations
+
+`LabWorkVisual.tsx` contains original inline SVG artwork for recognition, publications, public AI collaboration scope and uncertainty-aware prediction. The research illustrations express only the supplied public topics; they contain no measured results, proprietary architecture or reconstructed methodologies. No external artwork or additional rendering library is used.
+
+## Arena events and temporary covers
+
+The eight SVG covers in `public/assets/events/` are original abstract placeholders authored for the supplied events. They are not photographs or depictions of actual event attendance. Per the user's follow-up, recruitment photographs are not used as covers or gallery images; the supplied photo-folder link remains in the event record. Previously fetched reference JPEGs were moved outside public assets to `ref/events/council-recruitment-2026/` for potential later use.
+
+HPC-AMS dates (6–17 October 2025) and the C-DAC Pune partnership were checked against the user-linked [Annual Report 2025–26](https://drive.google.com/file/d/1Ax3dE6-JO_z17GbS3WeymflDJR9IpYsR/view), read through the Google Drive plugin. The report does not name South Asian University, so that additional institutional involvement is not asserted publicly. The supplied [recruitment photo folder](https://drive.google.com/drive/folders/1cuLTK7T8-Sv4etqoYgpvKVdQNLgKZUh1) contains seven photographs; no individual identities or exact event date were inferred from them.

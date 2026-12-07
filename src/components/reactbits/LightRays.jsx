@@ -364,7 +364,8 @@ const LightRays = ({
       const dt = clamp((now - last) / 1000 || 0, 0, 0.05);
       last = Math.max(last, now);
       time += dt * s.speed * (reduced ? 0.35 : 1);
-      if (opening < 1) opening = Math.min(1, opening + dt / 1.8);
+      if (!s.intro) opening = 1;
+      else if (opening < 1) opening = Math.min(1, opening + dt / 1.8);
 
       const steer = 1 - Math.exp(-dt / 0.2);
       const aimX = s.follow && pointer.seen ? pointer.x : 0.5;

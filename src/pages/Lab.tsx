@@ -1,28 +1,23 @@
-import { lazy, Suspense, useCallback, useState } from "react";
+import { lazy, Suspense, useState } from "react";
 import { archive } from "../data/archive";
 import { projects } from "../data/projects";
 import { society } from "../data/society";
-import { safeLink, type ActiveProject, type ArchiveEntry } from "../data/types";
-import { Dialog } from "../components/Dialog";
+import type { ActiveProject, ArchiveEntry } from "../data/types";
+import { WorkRecord } from "../components/WorkRecord";
 import { Empty } from "../components/Reveal";
 import { LabProjectStack } from "../components/LabProjectStack";
 import { DecryptedText } from "../components/DecryptedText";
 const Guardian = lazy(() => import("../components/Guardian"));
 export default function Lab() {
-  const [entranceComplete, setEntranceComplete] = useState(false);
-  const completeEntrance = useCallback(() => setEntranceComplete(true), []);
   const [selected, setSelected] = useState<ArchiveEntry | ActiveProject | null>(
     null,
   );
   return (
     <>
       <Suspense fallback={null}>
-        <Guardian onComplete={completeEntrance} />
+        <Guardian />
       </Suspense>
-      <section
-        className="page-hero lab-hero"
-        data-entrance={entranceComplete ? "complete" : "pending"}
-      >
+      <section className="page-hero lab-hero">
         <div className="section-label mono">
           <span className="blue">THE LAB</span>
         </div>
@@ -126,52 +121,7 @@ export default function Lab() {
         </div>
       </section>
       {selected && (
-        <Dialog title="THE LAB / WORK RECORD" onClose={() => setSelected(null)}>
-          <article className="work-detail">
-            <p className="mono blue">
-              {"type" in selected ? selected.type : selected.status}
-            </p>
-            <h2>{selected.title}</h2>
-            {"image" in selected && selected.image && (
-              <img src={selected.image} alt={selected.title} />
-            )}
-            <p>{selected.details ?? selected.summary}</p>
-            {selected.contributors && (
-              <p>Contributors: {selected.contributors.join(", ")}</p>
-            )}
-            {"abstract" in selected && selected.abstract && (
-              <>
-                <h3>Abstract</h3>
-                <p>{selected.abstract}</p>
-              </>
-            )}
-            {"venue" in selected && selected.venue && (
-              <p>Venue: {selected.venue}</p>
-            )}
-            {"doi" in selected && selected.doi && <p>DOI: {selected.doi}</p>}
-            {"objectives" in selected && selected.objectives && (
-              <ul>
-                {selected.objectives.map((o) => (
-                  <li key={o}>{o}</li>
-                ))}
-              </ul>
-            )}
-            {"technologies" in selected && (
-              <p>{selected.technologies?.join(" / ")}</p>
-            )}
-            {"collaboration" in selected && <p>{selected.collaboration}</p>}
-            {safeLink(selected.url) && (
-              <a
-                className="button"
-                href={safeLink(selected.url)}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                View source ↗
-              </a>
-            )}
-          </article>
-        </Dialog>
+        <WorkRecord work={selected} onClose={() => setSelected(null)} />
       )}
     </>
   );

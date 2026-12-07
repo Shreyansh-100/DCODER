@@ -1,16 +1,19 @@
 import { useEffect, useRef, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { animate } from "motion";
+import "./Dialog.css";
 export function Dialog({
   title,
   onClose,
   children,
   className = "",
+  labelledBy,
 }: {
   title: string;
   onClose: () => void;
   children: ReactNode;
   className?: string;
+  labelledBy?: string;
 }) {
   const ref = useRef<HTMLDialogElement>(null);
   const close = useRef(onClose);
@@ -76,7 +79,8 @@ export function Dialog({
     <dialog
       ref={ref}
       className={`dialog ${className}`}
-      aria-label={title}
+      aria-label={labelledBy ? undefined : title}
+      aria-labelledby={labelledBy}
       onCancel={(e) => {
         e.preventDefault();
         dismiss.current();
