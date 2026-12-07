@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="800" viewBox="0 0 640 800">
+<title>PORTRAIT / 03</title>
+<rect width="640" height="800" fill="#111a1b"/>
+<defs><pattern id="grid" width="80" height="80" patternUnits="userSpaceOnUse"><path d="M 80 0 H 0 V 80" fill="none" stroke="#e3e9eb" stroke-opacity=".045"/></pattern></defs>
+<rect width="640" height="800" fill="url(#grid)"/>
+<path d="M 40 80 V 40 H 80 M 560 40 H 600 V 80 M 40 720 V 760 H 80 M 560 760 H 600 V 720" fill="none" stroke="#71848d" stroke-width="2"/>
+<text x="52" y="105" fill="#00bfff" font-family="monospace" font-size="24" letter-spacing="1">PORTRAIT / 03</text>
+<text x="52" y="520" fill="none" stroke="#667b85" stroke-width="2" font-family="monospace" font-size="350" letter-spacing="-30">03</text>
+<path d="M 52 640 H 560" stroke="#00bfff" stroke-opacity=".45"/>
+</svg>

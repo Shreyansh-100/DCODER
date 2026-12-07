@@ -1,0 +1,13 @@
+# Acceptance checklist
+- [ ] All four routes and direct-route loading work on target static host; shared nav and footer, correct labels; no backend or exposed secrets.
+- [ ] Palette and art direction consistent; existing design skill applied; no generic filler or fabricated proof.
+- [ ] Normal first-entry boot lasts ~5s, binary-only falling rain progressively fills screen then fades; skips correctly; no residual RAF or overlay; no model download dependency.
+- [ ] Home actual 3D computer responds to cursor, tap and keyboard open terminal; unsupported WebGL fallback works; all four content sections in order.
+- [ ] Terminal desktop ~50% width, mobile fits, backdrop blur, technical monochrome/neon design, focus/close/scroll behaviour; real local WebGPU inference streams on supported device; download state, errors, cancellation, caching and honest fallback verified as feasible.
+- [ ] DNA robot walks holding sword, exits/fades on scroll or completion, never blocks controls; reduced motion; carousel drag/swipe/buttons/keyboard; profiles expand with required fields.
+- [ ] Arena entries show photo/name/intro/date and expand into detailed record with verified site link when supplied; responsive scroll animation.
+- [ ] Lab archive includes provided wins/papers/projects, current-work section and meaningful animation, collaboration CTA with verified destination when available.
+- [ ] Test ~360/390, 768, 1024 and 1440px widths; no clipping/overflow, unreadable text, inaccessible controls or layout jumps; reduced motion and keyboard paths work.
+- [ ] Check WebGL/WebGPU unsupported, offline/failed downloads, empty data, route changes and dialogs; no misleading fake functionality.
+- [ ] Production build succeeds; inspect console errors and obvious resource leaks; document actual tests, not assumptions. No blocking remote dependencies for basic site navigation.
+- [ ] README, asset credits and missing-content checklist delivered; final report identifies deviations and unverified hardware/asset issues.

@@ -1,0 +1,16 @@
+[
+  {
+    "width": 1440,
+    "touch": false,
+    "firstWordmarkAfterBoot": "D_C01_/",
+    "inputReady": true,
+    "errors": []
+  },
+  {
+    "width": 390,
+    "touch": true,
+    "firstWordmarkAfterBoot": "D_-]01_",
+    "inputReady": true,
+    "errors": []
+  }
+]

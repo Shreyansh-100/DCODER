@@ -1,0 +1,633 @@
+{
+  "note": "Local Chromium, SwiftShader software renderer; development build unless PROFILE_ORIGIN overrides it. RAF intervals measure browser scheduling, not a hardware-GPU FPS guarantee.",
+  "results": [
+    {
+      "width": 1440,
+      "height": 900,
+      "idleMedianFrameMs": 16.699999999999818,
+      "idleP95FrameMs": 16.700000000000273,
+      "idleFrames": 92,
+      "scriptSeconds": 0.007879,
+      "taskSeconds": 0.032577999999999996,
+      "errors": [],
+      "longTasks": [],
+      "resources": [
+        {
+          "name": "http://localhost:5173/@vite/client",
+          "bytes": 300
+        },
+        {
+          "name": "http://localhost:5173/src/main.tsx?t=1796547246381",
+          "bytes": 300
+        },
+        {
+          "name": "http://localhost:5173/@react-refresh",
+          "bytes": 300
+        },
+        {
+          "name": "http://localhost:5173/node_modules/vite/dist/client/env.mjs",
+          "bytes": 300
+        },
+        {
+          "name": "http://localhost:5173/node_modules/.vite/deps/react.js?v=7fd7e4ac",
+          "bytes": 0
+        },
+        {
+          "name": "http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=7fd7e4ac",
+          "bytes": 0
+        },
+        {
+          "name": "http://localhost:5173/node_modules/.vite/deps/react-router-dom.js?v=7fd7e4ac",
+          "bytes": 0
+        },
+        {
+          "name": "http://localhost:5173/src/App.tsx?t=1796547246199",
+          "bytes": 300
+        },
+        {
+          "name": "http://localhost:5173/src/data/types.ts",
+          "bytes": 300
+        },
+        {
+          "name": "http://localhost:5173/src/data/history.ts",
+          "bytes": 300
+        },
+        {
+          "name": "http://localhost:5173/src/data/council.ts",
+          "bytes": 300
+        },
+        {
+          "name": "http://localhost:5173/src/data/events.ts",
+          "bytes": 300
+        },
+        {
+          "name": "http://localhost:5173/src/data/archive.ts",
+          "bytes": 300
+        },
+        {
+          "name": "http://localhost:5173/src/data/projects.ts",
+          "bytes": 300
+        },
+        {
+          "name": "http://localhost:5173/node_modules/.vite/deps/react_jsx-dev-runtime.js?v=7fd7e4ac",
+          "bytes": 0
+        },
+        {
+          "name": "http://localhost:5173/src/styles/global.css?t=1796547246381",
+          "bytes": 300
+        },
+        {
+          "name": "http://localhost:5173/node_modules/.vite/deps/react-CMum_NdB.js?v=7fd7e4ac",
+          "bytes": 0
+        },
+        {
+          "name": "http://localhost:5173/node_modules/.vite/deps/client-C1y7lYF5.js?v=7fd7e4ac",
+          "bytes": 0
+        },
+        {
+          "name": "http://localhost:5173/node_modules/.vite/deps/rolldown-runtime-nwr4M8im.js?v=7fd7e4ac",
+          "bytes": 0
+        },
+        {
+          "name": "http://localhost:5173/node_modules/.vite/deps/react-dom-DOTDqbqz.js?v=7fd7e4ac",
+          "bytes": 0
+        },
+        {
+          "name": "http://localhost:5173/node_modules/.vite/deps/scheduler-e2k6Nw0Q.js?v=7fd7e4ac",
+          "bytes": 0
+        },
+        {
+          "name": "http://localhost:5173/node_modules/.vite/deps/motion_react.js?v=7fd7e4ac",
+          "bytes": 0
+        },
+        {
+          "name": "http://localhost:5173/src/components/hooks.ts",
+          "bytes": 300
+        },
+        {
+          "name": "http://localhost:5173/src/components/Boot.tsx?t=1796547190633",
+          "bytes": 300
+        },
+        {
+          "name": "http://localhost:5173/src/data/society.ts",
+          "bytes": 300
+        },
+        {
+          "name": "http://localhost:5173/node_modules/.vite/deps/viewport-CjZ3rFAV.js?v=7fd7e4ac",
+          "bytes": 0
+        },
+        {
+          "name": "http://localhost:5173/node_modules/.vite/deps/jsx-runtime-BXIddw3J.js?v=7fd7e4ac",
+          "bytes": 0
+        },
+        {
+          "name": "http://localhost:5173/node_modules/.vite/deps/MeasureLayout-Bo5sFIzL.js?v=7fd7e4ac",
+          "bytes": 0
+        },
+        {
+          "name": "http://localhost:5173/src/pages/Lab.tsx?t=1796546987797",
+          "bytes": 32053
+        },
+        {
+          "name": "http://localhost:5173/node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2",
+          "bytes": 300
+        },
+        {
+          "name": "http://localhost:5173/node_modules/@fontsource-variable/space-grotesk/files/space-grotesk-latin-wght-normal.woff2",
+          "bytes": 300
+        },
+        {
+          "name": "http://localhost:5173/node_modules/@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-400-normal.woff2",
+          "bytes": 300
+        },
+        {
+          "name": "http://localhost:5173/src/components/Dialog.tsx?t=1796546987797",
+          "bytes": 300
+        },
+        {
+          "name": "http://localhost:5173/src/components/Reveal.tsx",
+          "bytes": 300
+        },
+        {
+          "name": "http://localhost:5173/node_modules/.vite/deps/react-dom.js?v=7fd7e4ac",
+          "bytes": 0
+        },
+        {
+          "name": "http://localhost:5173/node_modules/.vite/deps/motion.js?v=7fd7e4ac",
+          "bytes": 0
+        }
+      ]
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "idleMedianFrameMs": 16.699999999999818,
+      "idleP95FrameMs": 16.700000000000273,
+      "idleFrames": 92,
+      "scriptSeconds": 0.009274,
+      "taskSeconds": 0.034831999999999995,
+      "errors": [],
+      "longTasks": [],
+      "resources": [
+        {
+          "name": "http://localhost:5173/@vite/client",
+          "bytes": 300
+        },
+        {
+          "name": "http://localhost:5173/src/main.tsx?t=1796547246381",
+          "bytes": 300
+        },
+        {
+          "name": "http://localhost:5173/@react-refresh",
+          "bytes": 300
+        },
+        {
+          "name": "http://localhost:5173/node_modules/vite/dist/client/env.mjs",
+          "bytes": 300
+        },
+        {
+          "name": "http://localhost:5173/node_modules/.vite/deps/react.js?v=7fd7e4ac",
+          "bytes": 0
+        },
+        {
+          "name": "http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=7fd7e4ac",
+          "bytes": 0
+        },
+        {
+          "name": "http://localhost:5173/node_modules/.vite/deps/react-router-dom.js?v=7fd7e4ac",
+          "bytes": 0
+        },
+        {
+          "name": "http://localhost:5173/src/App.tsx?t=1796547246199",
+          "bytes": 300
+        },
+        {
+          "name": "http://localhost:5173/src/data/types.ts",
+          "bytes": 300
+        },
+        {
+          "name": "http://localhost:5173/src/data/history.ts",
+          "bytes": 300
+        },
+        {
+          "name": "http://localhost:5173/src/data/council.ts",
+          "bytes": 300
+        },
+        {
+          "name": "http://localhost:5173/src/data/events.ts",
+          "bytes": 300
+        },
+        {
+          "name": "http://localhost:5173/src/data/archive.ts",
+          "bytes": 300
+        },
+        {
+          "name": "http://localhost:5173/src/data/projects.ts",
+          "bytes": 300
+        },
+        {
+          "name": "http://localhost:5173/node_modules/.vite/deps/react_jsx-dev-runtime.js?v=7fd7e4ac",
+          "bytes": 0
+        },
+        {
+          "name": "http://localhost:5173/src/styles/global.css?t=1796547246381",
+          "bytes": 300
+        },
+        {
+          "name": "http://localhost:5173/node_modules/.vite/deps/react-CMum_NdB.js?v=7fd7e4ac",
+          "bytes": 0
+        },
+        {
+          "name": "http://localhost:5173/node_modules/.vite/deps/client-C1y7lYF5.js?v=7fd7e4ac",
+          "bytes": 0
+        },
+        {
+          "name": "http://localhost:5173/node_modules/.vite/deps/rolldown-runtime-nwr4M8im.js?v=7fd7e4ac",
+          "bytes": 0
+        },
+        {
+          "name": "http://localhost:5173/node_modules/.vite/deps/react-dom-DOTDqbqz.js?v=7fd7e4ac",
+          "bytes": 0
+        },
+        {
+          "name": "http://localhost:5173/node_modules/.vite/deps/scheduler-e2k6Nw0Q.js?v=7fd7e4ac",
+          "bytes": 0
+        },
+        {
+          "name": "http://localhost:5173/node_modules/.vite/deps/motion_react.js?v=7fd7e4ac",
+          "bytes": 0
+        },
+        {
+          "name": "http://localhost:5173/src/components/hooks.ts",
+          "bytes": 300
+        },
+        {
+          "name": "http://localhost:5173/src/components/Boot.tsx?t=1796547190633",
+          "bytes": 300
+        },
+        {
+          "name": "http://localhost:5173/src/data/society.ts",
+          "bytes": 300
+        },
+        {
+          "name": "http://localhost:5173/node_modules/.vite/deps/viewport-CjZ3rFAV.js?v=7fd7e4ac",
+          "bytes": 0
+        },
+        {
+          "name": "http://localhost:5173/node_modules/.vite/deps/jsx-runtime-BXIddw3J.js?v=7fd7e4ac",
+          "bytes": 0
+        },
+        {
+          "name": "http://localhost:5173/node_modules/.vite/deps/MeasureLayout-Bo5sFIzL.js?v=7fd7e4ac",
+          "bytes": 0
+        },
+        {
+          "name": "http://localhost:5173/src/pages/Lab.tsx?t=1796546987797",
+          "bytes": 32053
+        },
+        {
+          "name": "http://localhost:5173/node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2",
+          "bytes": 300
+        },
+        {
+          "name": "http://localhost:5173/node_modules/@fontsource-variable/space-grotesk/files/space-grotesk-latin-wght-normal.woff2",
+          "bytes": 300
+        },
+        {
+          "name": "http://localhost:5173/node_modules/@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-400-normal.woff2",
+          "bytes": 300
+        },
+        {
+          "name": "http://localhost:5173/src/components/Dialog.tsx?t=1796546987797",
+          "bytes": 300
+        },
+        {
+          "name": "http://localhost:5173/src/components/Reveal.tsx",
+          "bytes": 300
+        },
+        {
+          "name": "http://localhost:5173/node_modules/.vite/deps/react-dom.js?v=7fd7e4ac",
+          "bytes": 0
+        },
+        {
+          "name": "http://localhost:5173/node_modules/.vite/deps/motion.js?v=7fd7e4ac",
+          "bytes": 0
+        }
+      ]
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "idleMedianFrameMs": 16.699999999999818,
+      "idleP95FrameMs": 16.800000000000182,
+      "idleFrames": 92,
+      "scriptSeconds": 0.008604,
+      "taskSeconds": 0.034561999999999996,
+      "errors": [],
+      "longTasks": [],
+      "resources": [
+        {
+          "name": "http://localhost:5173/@vite/client",
+          "bytes": 300
+        },
+        {
+          "name": "http://localhost:5173/src/main.tsx?t=1796547246381",
+          "bytes": 300
+        },
+        {
+          "name": "http://localhost:5173/@react-refresh",
+          "bytes": 300
+        },
+        {
+          "name": "http://localhost:5173/node_modules/.vite/deps/react.js?v=7fd7e4ac",
+          "bytes": 0
+        },
+        {
+          "name": "http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=7fd7e4ac",
+          "bytes": 0
+        },
+        {
+          "name": "http://localhost:5173/node_modules/.vite/deps/react-router-dom.js?v=7fd7e4ac",
+          "bytes": 0
+        },
+        {
+          "name": "http://localhost:5173/src/App.tsx?t=1796547246199",
+          "bytes": 300
+        },
+        {
+          "name": "http://localhost:5173/src/data/types.ts",
+          "bytes": 300
+        },
+        {
+          "name": "http://localhost:5173/src/data/history.ts",
+          "bytes": 300
+        },
+        {
+          "name": "http://localhost:5173/src/data/council.ts",
+          "bytes": 300
+        },
+        {
+          "name": "http://localhost:5173/src/data/events.ts",
+          "bytes": 300
+        },
+        {
+          "name": "http://localhost:5173/src/data/archive.ts",
+          "bytes": 300
+        },
+        {
+          "name": "http://localhost:5173/node_modules/.vite/deps/react_jsx-dev-runtime.js?v=7fd7e4ac",
+          "bytes": 0
+        },
+        {
+          "name": "http://localhost:5173/src/data/projects.ts",
+          "bytes": 300
+        },
+        {
+          "name": "http://localhost:5173/src/styles/global.css?t=1796547246381",
+          "bytes": 300
+        },
+        {
+          "name": "http://localhost:5173/node_modules/.vite/deps/rolldown-runtime-nwr4M8im.js?v=7fd7e4ac",
+          "bytes": 0
+        },
+        {
+          "name": "http://localhost:5173/node_modules/.vite/deps/react-CMum_NdB.js?v=7fd7e4ac",
+          "bytes": 0
+        },
+        {
+          "name": "http://localhost:5173/node_modules/.vite/deps/react-dom-DOTDqbqz.js?v=7fd7e4ac",
+          "bytes": 0
+        },
+        {
+          "name": "http://localhost:5173/node_modules/vite/dist/client/env.mjs",
+          "bytes": 300
+        },
+        {
+          "name": "http://localhost:5173/node_modules/.vite/deps/client-C1y7lYF5.js?v=7fd7e4ac",
+          "bytes": 0
+        },
+        {
+          "name": "http://localhost:5173/node_modules/.vite/deps/scheduler-e2k6Nw0Q.js?v=7fd7e4ac",
+          "bytes": 0
+        },
+        {
+          "name": "http://localhost:5173/node_modules/.vite/deps/motion_react.js?v=7fd7e4ac",
+          "bytes": 0
+        },
+        {
+          "name": "http://localhost:5173/src/components/hooks.ts",
+          "bytes": 300
+        },
+        {
+          "name": "http://localhost:5173/src/components/Boot.tsx?t=1796547190633",
+          "bytes": 300
+        },
+        {
+          "name": "http://localhost:5173/src/data/society.ts",
+          "bytes": 300
+        },
+        {
+          "name": "http://localhost:5173/node_modules/.vite/deps/viewport-CjZ3rFAV.js?v=7fd7e4ac",
+          "bytes": 0
+        },
+        {
+          "name": "http://localhost:5173/node_modules/.vite/deps/jsx-runtime-BXIddw3J.js?v=7fd7e4ac",
+          "bytes": 0
+        },
+        {
+          "name": "http://localhost:5173/node_modules/.vite/deps/MeasureLayout-Bo5sFIzL.js?v=7fd7e4ac",
+          "bytes": 0
+        },
+        {
+          "name": "http://localhost:5173/src/pages/Lab.tsx?t=1796546987797",
+          "bytes": 32053
+        },
+        {
+          "name": "http://localhost:5173/node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2",
+          "bytes": 300
+        },
+        {
+          "name": "http://localhost:5173/node_modules/@fontsource-variable/space-grotesk/files/space-grotesk-latin-wght-normal.woff2",
+          "bytes": 300
+        },
+        {
+          "name": "http://localhost:5173/node_modules/@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-400-normal.woff2",
+          "bytes": 300
+        },
+        {
+          "name": "http://localhost:5173/src/components/Dialog.tsx?t=1796546987797",
+          "bytes": 300
+        },
+        {
+          "name": "http://localhost:5173/src/components/Reveal.tsx",
+          "bytes": 300
+        },
+        {
+          "name": "http://localhost:5173/node_modules/.vite/deps/react-dom.js?v=7fd7e4ac",
+          "bytes": 0
+        },
+        {
+          "name": "http://localhost:5173/node_modules/.vite/deps/motion.js?v=7fd7e4ac",
+          "bytes": 0
+        }
+      ]
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "idleMedianFrameMs": 16.699999999999818,
+      "idleP95FrameMs": 16.799999999999727,
+      "idleFrames": 92,
+      "scriptSeconds": 0.006709,
+      "taskSeconds": 0.029561,
+      "errors": [],
+      "longTasks": [],
+      "resources": [
+        {
+          "name": "http://localhost:5173/@vite/client",
+          "bytes": 300
+        },
+        {
+          "name": "http://localhost:5173/src/main.tsx?t=1796547246381",
+          "bytes": 300
+        },
+        {
+          "name": "http://localhost:5173/@react-refresh",
+          "bytes": 300
+        },
+        {
+          "name": "http://localhost:5173/node_modules/vite/dist/client/env.mjs",
+          "bytes": 300
+        },
+        {
+          "name": "http://localhost:5173/node_modules/.vite/deps/react.js?v=7fd7e4ac",
+          "bytes": 0
+        },
+        {
+          "name": "http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=7fd7e4ac",
+          "bytes": 0
+        },
+        {
+          "name": "http://localhost:5173/node_modules/.vite/deps/react-router-dom.js?v=7fd7e4ac",
+          "bytes": 0
+        },
+        {
+          "name": "http://localhost:5173/src/App.tsx?t=1796547246199",
+          "bytes": 300
+        },
+        {
+          "name": "http://localhost:5173/src/data/types.ts",
+          "bytes": 300
+        },
+        {
+          "name": "http://localhost:5173/src/data/history.ts",
+          "bytes": 300
+        },
+        {
+          "name": "http://localhost:5173/src/data/council.ts",
+          "bytes": 300
+        },
+        {
+          "name": "http://localhost:5173/src/data/events.ts",
+          "bytes": 300
+        },
+        {
+          "name": "http://localhost:5173/src/data/archive.ts",
+          "bytes": 300
+        },
+        {
+          "name": "http://localhost:5173/src/data/projects.ts",
+          "bytes": 300
+        },
+        {
+          "name": "http://localhost:5173/node_modules/.vite/deps/react_jsx-dev-runtime.js?v=7fd7e4ac",
+          "bytes": 0
+        },
+        {
+          "name": "http://localhost:5173/src/styles/global.css?t=1796547246381",
+          "bytes": 300
+        },
+        {
+          "name": "http://localhost:5173/node_modules/.vite/deps/react-CMum_NdB.js?v=7fd7e4ac",
+          "bytes": 0
+        },
+        {
+          "name": "http://localhost:5173/node_modules/.vite/deps/client-C1y7lYF5.js?v=7fd7e4ac",
+          "bytes": 0
+        },
+        {
+          "name": "http://localhost:5173/node_modules/.vite/deps/rolldown-runtime-nwr4M8im.js?v=7fd7e4ac",
+          "bytes": 0
+        },
+        {
+          "name": "http://localhost:5173/node_modules/.vite/deps/react-dom-DOTDqbqz.js?v=7fd7e4ac",
+          "bytes": 0
+        },
+        {
+          "name": "http://localhost:5173/node_modules/.vite/deps/scheduler-e2k6Nw0Q.js?v=7fd7e4ac",
+          "bytes": 0
+        },
+        {
+          "name": "http://localhost:5173/node_modules/.vite/deps/motion_react.js?v=7fd7e4ac",
+          "bytes": 0
+        },
+        {
+          "name": "http://localhost:5173/src/components/hooks.ts",
+          "bytes": 300
+        },
+        {
+          "name": "http://localhost:5173/src/components/Boot.tsx?t=1796547190633",
+          "bytes": 300
+        },
+        {
+          "name": "http://localhost:5173/src/data/society.ts",
+          "bytes": 300
+        },
+        {
+          "name": "http://localhost:5173/node_modules/.vite/deps/viewport-CjZ3rFAV.js?v=7fd7e4ac",
+          "bytes": 0
+        },
+        {
+          "name": "http://localhost:5173/node_modules/.vite/deps/jsx-runtime-BXIddw3J.js?v=7fd7e4ac",
+          "bytes": 0
+        },
+        {
+          "name": "http://localhost:5173/node_modules/.vite/deps/MeasureLayout-Bo5sFIzL.js?v=7fd7e4ac",
+          "bytes": 0
+        },
+        {
+          "name": "http://localhost:5173/src/pages/Lab.tsx?t=1796546987797",
+          "bytes": 32053
+        },
+        {
+          "name": "http://localhost:5173/node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2",
+          "bytes": 300
+        },
+        {
+          "name": "http://localhost:5173/node_modules/@fontsource-variable/space-grotesk/files/space-grotesk-latin-wght-normal.woff2",
+          "bytes": 300
+        },
+        {
+          "name": "http://localhost:5173/node_modules/@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-400-normal.woff2",
+          "bytes": 300
+        },
+        {
+          "name": "http://localhost:5173/src/components/Dialog.tsx?t=1796546987797",
+          "bytes": 300
+        },
+        {
+          "name": "http://localhost:5173/src/components/Reveal.tsx",
+          "bytes": 300
+        },
+        {
+          "name": "http://localhost:5173/node_modules/.vite/deps/react-dom.js?v=7fd7e4ac",
+          "bytes": 0
+        },
+        {
+          "name": "http://localhost:5173/node_modules/.vite/deps/motion.js?v=7fd7e4ac",
+          "bytes": 0
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+# Task 03 — Our DNA (/about)
+## Guardian entrance
+On route entry, a robotic humanoid carrying a sword walks across the viewport from left to right. Actual 3D rigged model and skeletal walk cycle, sword attached to hand bone; no floating GIF. Use R3F/Drei useGLTF/useAnimations or equivalent; inspect Mixamo and licensed robot/knight models via web/GitHub (ASSETS.md). Black/white/graphite materials with subtle blue if appropriate; stylized futuristic robot, not graphic violence. Nonblocking overlay with pointer-events:none, content and navbar remain usable. On first user scroll, quickly fade/disappear and stop animation; otherwise exit at opposite edge. Proposed traversal ~3–5s; tune visually. On reduced motion omit; on unsupported WebGL or missing asset use a nonblocking graceful fallback, do not claim model completed. Clean up on route change; no continuous character render after exit.
+
+## History
+Editorial history section with verified milestones and archival imagery. Proposed scroll-progress timeline and text reveals; no invented founding date or milestones. If content missing, honest placeholder.
+
+## Core council
+Rolling circular perspective carousel of member cards (React Bits Circular Gallery as reference). Each compact card has actual photo or labelled placeholder and position; drag/swipe, keyboard and explicit prev/next controls. Foreground card readable, neighbours recede; optional slow autoplay only if pause available, stops on interaction/focus and reduced motion. Circular wrap, no duplicate focusable clones. Click/tap a card to expand into futuristic personnel dossier with photo, name, position, academic branch and first-person 'Who I am' introduction. Use shared-layout transition, restrained neon-blue detail, dark technical surface, accessible dialog/focus management, close/Escape/backdrop and responsive layout. Council roster is static data; do not invent people or use stock photos as members.

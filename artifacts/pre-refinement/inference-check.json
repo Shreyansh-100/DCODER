@@ -1,0 +1,12 @@
+{
+  "ready": true,
+  "output": "os > _",
+  "status": "LOCAL AI / WEBGPU",
+  "error": null,
+  "notes": [
+    "page.waitForFunction: Timeout 90000ms exceeded."
+  ],
+  "tokensVerified": false,
+  "captureError": "Screenshot timed out after 30 seconds while software GPU was busy.",
+  "environment": "Chromium with explicit software-WebGPU test flags; float32 model; no physical GPU validated."
+}

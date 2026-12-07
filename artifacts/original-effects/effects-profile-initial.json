@@ -1,0 +1,45 @@
+{
+  "note": "Local Chromium software rendering. Three seconds of desktop pointer motion; mobile uses a coarse touch context. No physical GPU or provider latency claim.",
+  "results": [
+    {
+      "width": 1440,
+      "height": 900,
+      "touch": false,
+      "medianFrameMs": 16.699999999999818,
+      "p95FrameMs": 233.40000000000055,
+      "settledCounters": {
+        "before": {
+          ".arc-cursor": "43",
+          ".horizon-bloom": "52",
+          ".computer canvas": "54"
+        },
+        "after": {
+          ".arc-cursor": "43",
+          ".horizon-bloom": "52",
+          ".computer canvas": "57"
+        }
+      },
+      "arcActive": "false"
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "touch": true,
+      "medianFrameMs": 16.699999999999818,
+      "p95FrameMs": 16.700000000000728,
+      "settledCounters": {
+        "before": {
+          ".arc-cursor": null,
+          ".horizon-bloom": null,
+          ".computer canvas": "1"
+        },
+        "after": {
+          ".arc-cursor": null,
+          ".horizon-bloom": null,
+          ".computer canvas": "1"
+        }
+      },
+      "arcActive": "false"
+    }
+  ]
+}

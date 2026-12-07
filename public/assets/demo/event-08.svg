@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000">
+<title>EVENT / 08</title>
+<rect width="1600" height="1000" fill="#191b1e"/>
+<defs><pattern id="grid" width="80" height="80" patternUnits="userSpaceOnUse"><path d="M 80 0 H 0 V 80" fill="none" stroke="#e3e9eb" stroke-opacity=".045"/></pattern></defs>
+<rect width="1600" height="1000" fill="url(#grid)"/>
+<path d="M 40 80 V 40 H 80 M 1520 40 H 1560 V 80 M 40 920 V 960 H 80 M 1520 960 H 1560 V 920" fill="none" stroke="#71848d" stroke-width="2"/>
+<text x="80" y="130" fill="#00bfff" font-family="monospace" font-size="32" letter-spacing="1">EVENT / 08</text>
+<text x="80" y="550" fill="#e3e9eb" font-family="Arial,sans-serif" font-size="112" font-weight="600" letter-spacing="-5">PROTOTYPE</text><text x="80" y="675" fill="#e3e9eb" font-family="Arial,sans-serif" font-size="112" font-weight="600" letter-spacing="-5">WEEKEND</text>
+<path d="M 80 840 H 1520" stroke="#00bfff" stroke-opacity=".45"/>
+</svg>

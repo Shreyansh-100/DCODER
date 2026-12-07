@@ -1,0 +1,57 @@
+[
+  {
+    "path": "/",
+    "status": 200,
+    "contentType": "text/html; charset=utf-8"
+  },
+  {
+    "path": "/about",
+    "status": 200,
+    "contentType": "text/html; charset=utf-8"
+  },
+  {
+    "path": "/events",
+    "status": 200,
+    "contentType": "text/html; charset=utf-8"
+  },
+  {
+    "path": "/projects",
+    "status": 200,
+    "contentType": "text/html; charset=utf-8"
+  },
+  {
+    "request": 1,
+    "status": 503,
+    "body": "{\"error\":\"unavailable\"}"
+  },
+  {
+    "request": 2,
+    "status": 503,
+    "body": "{\"error\":\"unavailable\"}"
+  },
+  {
+    "request": 3,
+    "status": 503,
+    "body": "{\"error\":\"unavailable\"}"
+  },
+  {
+    "request": 4,
+    "status": 503,
+    "body": "{\"error\":\"unavailable\"}"
+  },
+  {
+    "request": 5,
+    "status": 503,
+    "body": "{\"error\":\"unavailable\"}"
+  },
+  {
+    "request": 6,
+    "status": 503,
+    "body": "{\"error\":\"unavailable\"}"
+  },
+  {
+    "request": 7,
+    "status": 429,
+    "body": "{\"error\":\"slow_down\"}"
+  }
+]
