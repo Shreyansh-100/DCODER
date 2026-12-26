@@ -78,3 +78,7 @@ Permission is hereby granted, free of charge, to any person obtaining a copy of 
 The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
 
 THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+## LineSpiral background
+
+`src/components/reactbits/LineSpiral.jsx` and `.css` use the complete React Bits LineSpiral JS/CSS source supplied in the user's attachment, under the full React Bits MIT + Commons Clause licence above. The original shader, layered strands, bloom, damping, click pulses and resource cleanup remain. Local adaptations limit the framebuffer to 900,000 pixels, use low-power rendering, handle runtime reduced motion, and exclude navigation, touch and text controls from pointer effects. `SiteLineSpiral.tsx` mounts it once across routes with the site's white/blue palette and pauses for boot, dialogs and the guardian. The light and custom cursor implementations remain in source but are unmounted.

@@ -3,6 +3,7 @@
   "name": "dcoder",
   "main": "server/worker.ts",
   "compatibility_date": "2026-04-26",
+  "compatibility_flags": ["nodejs_compat"],
   "assets": {
     "directory": "./dist",
     "binding": "ASSETS",

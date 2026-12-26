@@ -349,3 +349,11 @@ Build/type checks passed. DOM/interaction checks covered student, faculty, Arena
 Replaced expanded-card blue surfaces, frames, highlights and notes with neutral gray/white while retaining slight background transparency. Shared profile dialogs use gray accents; Lab illustrations use gray through scoped variables, and Arena's abstract SVG covers are desaturated only in expanded views. Main page/card accents remain unchanged. Text/photos stay opaque and reduced-transparency fallback colors are neutral.
 
 Build/type checks passed. DOM/interaction checks on student, faculty, Arena and Lab records confirmed equal RGB channels with alpha below 1 for surfaces/toolbars, gray scoped accents, gray Lab title emphasis, desaturated Arena placeholder artwork and functional dismissal. Screenshot/security checks remain deferred.
+
+## LineSpiral background and clear navigation
+
+Integrated the full user-supplied React Bits LineSpiral JS/CSS source as the site's background, with white/blue colors, original layered motion/bloom and a DPR-1/900,000-pixel rendering cap. Unmounted SiteLightRays and SiteGlowCursor from App while retaining their source for later use. The normal browser cursor is active. The new effect pauses for boot/dialogs/the guardian, freezes for reduced motion and excludes touch, text inputs/selection and navigation from pointer reactions.
+
+The spiral is clipped below the visible navigation region; clipping follows scroll and header size without reallocating the canvas. Navigation stays transparent. Expanded mobile navigation uses document flow to keep its text clear of page content.
+
+The initial integration build passed before the user's follow-up. The user then explicitly deferred further checks; final navigation changes and the complete integration remain pending verification. No further build, browser, screenshot, security or performance checks were run after that request.

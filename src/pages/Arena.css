@@ -64,6 +64,35 @@
   outline: 2px solid var(--accent);
   outline-offset: 8px;
 }
+.arena-stack .scroll-stack-card {
+  background: transparent;
+}
+.arena-stack .scroll-stack-card__shade {
+  display: none;
+}
+.arena-stack .event-card {
+  overflow: hidden;
+  border-radius: 8px;
+  background: #242629;
+}
+.arena-stack .event-meta,
+.arena-stack .event-card > p {
+  margin-inline: clamp(14px, 2vw, 22px);
+}
+.arena-stack .event-card > p {
+  margin-bottom: 20px;
+}
+.arena-stack .event-card-image img {
+  filter: blur(6px);
+}
+.arena-stack .event-card-image::after {
+  background: linear-gradient(180deg, transparent 40%, #141618b3 100%);
+}
+.arena-stack .event-card-image img[src$=".jpg"] {
+  filter: blur(3px);
+  opacity: 0.8;
+  transform: scale(1.035);
+}
 .arena-record-dialog {
   --dialog-surface: #252525d1;
   width: min(920px, 94vw);

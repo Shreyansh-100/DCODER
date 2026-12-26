@@ -4,10 +4,12 @@ import { ScrollStack, ScrollStackItem } from "./ScrollStack";
 import { Reveal } from "./Reveal";
 
 export function EventWhen({ event }: { event: SocietyEvent }) {
+  const label = eventDateLabel(event);
+  if (!label) return null;
   return event.date ? (
-    <time dateTime={event.date}>{eventDateLabel(event)}</time>
+    <time dateTime={event.date}>{label}</time>
   ) : (
-    <span>{eventDateLabel(event)}</span>
+    <span>{label}</span>
   );
 }
 export function EventCollection({

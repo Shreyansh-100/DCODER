@@ -3,8 +3,7 @@ import { NavLink, Link, Route, Routes, useLocation } from "react-router-dom";
 import { motion } from "motion/react";
 import { useReducedMotion } from "./components/hooks";
 import { Boot } from "./components/Boot";
-import { SiteGlowCursor } from "./components/SiteGlowCursor";
-import { SiteLightRays } from "./components/SiteLightRays";
+import { SiteLineSpiral } from "./components/SiteLineSpiral";
 import { SmoothScrolling } from "./components/SmoothScrolling";
 import { society } from "./data/society";
 import { safeLink } from "./data/types";
@@ -54,7 +53,7 @@ export default function App() {
   return (
     <>
       <SmoothScrolling />
-      <SiteLightRays />
+      <SiteLineSpiral />
       <div id="site">
         <a className="skip" href="#main">
           Skip to content
@@ -186,7 +185,6 @@ export default function App() {
         </footer>
       </div>
       <Boot />
-      <SiteGlowCursor />
     </>
   );
 }

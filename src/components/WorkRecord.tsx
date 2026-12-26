@@ -13,6 +13,7 @@ export function WorkRecord({
 }) {
   const titleId = useId();
   const archived = "type" in work;
+  const photo = archived ? work.photo : undefined;
   const domain = archived ? work.category : work.domain;
   const status = archived ? (work.outcome ?? work.type) : work.status;
   const [mainStatus, ...secondaryStatus] = status.split(" | ");
@@ -46,8 +47,38 @@ export function WorkRecord({
           </div>
         </header>
         <div className="lab-record-main">
-          <figure className="lab-record-figure" aria-hidden="true">
+          <figure
+            className={
+              photo
+                ? "lab-record-figure lab-record-figure--photo"
+                : "lab-record-figure"
+            }
+            aria-hidden={photo ? undefined : true}
+          >
             <LabWorkVisual work={work} />
+            {photo && (
+              <figcaption className="lab-photo-caption">
+                {photo.caption}
+                <small>
+                  <a
+                    href={photo.source}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    {photo.author}
+                  </a>
+                  {" · "}
+                  <a
+                    href={photo.licenseUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    {photo.license}
+                  </a>
+                  {" · Resized and reformatted"}
+                </small>
+              </figcaption>
+            )}
           </figure>
           <section className="lab-record-story">
             <h3>{archived ? "The work behind it" : "Research focus"}</h3>

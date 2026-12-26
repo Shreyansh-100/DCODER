@@ -3,6 +3,16 @@ import type { ArchiveEntry } from "./types";
 export const archive: ArchiveEntry[] = [
   {
     id: "india-ai-impact-summit",
+    photo: {
+      src: "/assets/lab/india-ai-impact-summit.webp",
+      caption: "India AI Impact Summit plenary at Bharat Mandapam, New Delhi",
+      author: "Prime Minister’s Office, India",
+      source:
+        "https://commons.wikimedia.org/wiki/File:2026_AI_Impact_Summit_plenary_session.jpg",
+      license: "GODL India",
+      licenseUrl:
+        "https://data.gov.in/sites/default/files/Gazette_Notification_OGDL.pdf",
+    },
     type: "competition",
     title: "India AI Impact Summit",
     category: "Artificial Intelligence & Innovation",
@@ -14,6 +24,15 @@ export const archive: ArchiveEntry[] = [
   },
   {
     id: "yuvai",
+    photo: {
+      src: "/assets/lab/yuvai.webp",
+      caption: "Bharat Mandapam, venue of the YUVAi finale",
+      author: "Aloofmanish",
+      source:
+        "https://commons.wikimedia.org/wiki/File:Bharat_Mandapam_Convention_Centre.jpg",
+      license: "CC0 1.0",
+      licenseUrl: "https://creativecommons.org/publicdomain/zero/1.0/",
+    },
     type: "competition",
     title: "YUVAi",
     category: "Applied Artificial Intelligence",
@@ -25,6 +44,15 @@ export const archive: ArchiveEntry[] = [
   },
   {
     id: "neurips-2025",
+    photo: {
+      src: "/assets/lab/neurips-2025.webp",
+      caption: "San Diego Convention Center, the main NeurIPS 2025 venue",
+      author: "Bernard Gagnon",
+      source:
+        "https://commons.wikimedia.org/wiki/File:San_Diego_Convention_Center.jpg",
+      license: "CC BY-SA 3.0",
+      licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0/",
+    },
     type: "research",
     title: "NeurIPS 2025",
     category: "Artificial Intelligence & Machine Learning Research",
@@ -36,6 +64,14 @@ export const archive: ArchiveEntry[] = [
   },
   {
     id: "icml-2026",
+    photo: {
+      src: "/assets/lab/icml-2026.webp",
+      caption: "COEX Convention & Exhibition Center, Seoul",
+      author: "Christophe95",
+      source: "https://commons.wikimedia.org/wiki/File:COEX_Center.jpg",
+      license: "CC BY-SA 4.0",
+      licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
+    },
     type: "research",
     title: "ICML 2026",
     category: "Machine Learning Research",
@@ -47,6 +83,15 @@ export const archive: ArchiveEntry[] = [
   },
   {
     id: "hack-for-delhi",
+    photo: {
+      src: "/assets/lab/hack-for-delhi.webp",
+      caption: "India Gate, New Delhi · City photo",
+      author: "Utsav Chatterjee",
+      source:
+        "https://commons.wikimedia.org/wiki/File:The_India_Gate._New_Delhi,_India.jpg",
+      license: "CC BY-SA 4.0",
+      licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
+    },
     type: "competition",
     title: "Hack for Delhi",
     category: "Engineering & Technological Innovation",

@@ -2,23 +2,37 @@ import type { SocietyEvent } from "./types";
 
 export const events: SocietyEvent[] = [
   {
-    id: "virtual-treasure-hunt",
-    name: "Virtual Treasure Hunt",
-    date: "2019",
+    id: "hpc-ai-workshop-2026",
+    name: "Empowering India through High Performance Computing and Artificial Intelligence: Theory, Practice and Innovation",
+    shortName: "HPC & AI Workshop",
+    date: "2026-10-08",
+    endDate: "2026-10-09",
+    dateLabel: "8–9 October 2026",
     status: "past",
-    category: "Technical Competition",
+    category: "Technical Workshop",
+    collaborators: [
+      "South Asian University",
+      "Delhi Technological University",
+      "Centre for Development of Advanced Computing (C-DAC)",
+    ],
     shortDescription:
-      "A puzzle-led competition combining logical reasoning and technical problem-solving, with approximately 600 participants.",
+      "A two-day workshop at South Asian University, New Delhi, covering high-performance computing, parallel programming and GPU-accelerated deep learning.",
     fullDescription:
-      "An interactive competition designed to challenge participants through logical reasoning, technical puzzles and problem-solving activities. The event attracted approximately 600 participants, encouraging competitive learning and analytical thinking.",
-    reach: "Approximately 600 participants",
-    coverImage: "/assets/events/virtual-treasure-hunt.svg",
+      "South Asian University hosted this two-day workshop in New Delhi in collaboration with Delhi Technological University and C-DAC. The first day covered high-performance computing fundamentals, processor optimisation and accelerator architecture. The second day moved into hands-on parallel programming and GPU-accelerated deep learning, followed by a closing ceremony and certificate distribution.",
+    highlightsTitle: "Workshop schedule",
+    highlights: [
+      "8 October — Inauguration, introduction to high-performance computing, single-processor optimisation, algorithm parallelism, and GPU and accelerator architecture.",
+      "9 October — Hands-on shared-memory programming with OpenMP, distributed-memory programming, and CUDA, followed by GPU-accelerated deep learning.",
+    ],
+    coverImage: "/assets/events/hpc-ai-workshop-2026.jpg",
+    coverImageAlt: "Workshop attendees and organisers gathered onstage at South Asian University",
   },
   {
     id: "code-to-school",
     name: "Code to School",
     date: "2020",
     dateLabel: "Documented by 2020",
+    hideDate: true,
     status: "past",
     category: "Educational Outreach",
     shortDescription:
@@ -26,12 +40,14 @@ export const events: SocietyEvent[] = [
     fullDescription:
       "An educational initiative aimed at introducing school students to programming, computational thinking and technology. The initiative reached approximately 500 students across more than 20 schools, making technical education more accessible.",
     reach: "Approximately 500 students across more than 20 schools",
-    coverImage: "/assets/events/code-to-school.svg",
+    coverImage: "/assets/events/code-to-school.jpg",
+    coverImageAlt: "Code to School group photo in a lecture hall",
   },
   {
     id: "techquest-2020",
-    name: "TECHQUEST 2020",
+    name: "TECHQUEST",
     date: "2020",
+    hideDate: true,
     status: "past",
     category: "Technical Festival",
     shortDescription:
@@ -46,19 +62,22 @@ export const events: SocietyEvent[] = [
       "Technical humour competitions",
       "Coding crosswords",
     ],
-    coverImage: "/assets/events/techquest-2020.svg",
+    coverImage: "/assets/events/techquest.jpg",
+    coverImageAlt: "Group posing outside the Dr. B. R. Ambedkar Auditorium",
   },
   {
     id: "senior-se-mulaqaat",
     name: "Senior Se Mulaqaat",
     date: "2020",
+    hideDate: true,
     status: "past",
     category: "Mentorship & Networking",
     shortDescription:
       "Conversations between juniors and seniors about technical skills, career opportunities, academic development and professional growth.",
     fullDescription:
       "An interactive mentorship initiative connecting junior students with experienced seniors to discuss career opportunities, technical skills, academic development and professional growth. The initiative encouraged peer-to-peer learning and meaningful connections across academic batches.",
-    coverImage: "/assets/events/senior-se-mulaqaat.svg",
+    coverImage: "/assets/events/senior-se-mulaqaat.jpg",
+    coverImageAlt: "Presenter pointing to a projected slide",
   },
   {
     id: "hpc-ams-2025",
@@ -91,7 +110,8 @@ export const events: SocietyEvent[] = [
         url: "https://drive.google.com/file/d/1Ax3dE6-JO_z17GbS3WeymflDJR9IpYsR/view",
       },
     ],
-    coverImage: "/assets/events/hpc-ams-2025.svg",
+    coverImage: "/assets/events/hpc-ams-2025.jpg",
+    coverImageAlt: "A speaker addresses the audience and panel at the HPC-AMS programme",
   },
   {
     id: "council-recruitment-2026",
@@ -109,7 +129,8 @@ export const events: SocietyEvent[] = [
         url: "https://drive.google.com/drive/folders/1cuLTK7T8-Sv4etqoYgpvKVdQNLgKZUh1",
       },
     ],
-    coverImage: "/assets/events/council-recruitment-2026.svg",
+    coverImage: "/assets/events/council-recruitment-2026.jpg",
+    coverImageAlt: "Students and organisers gathered in a computer lab",
   },
   {
     id: "dtu-project-grid",
@@ -157,6 +178,7 @@ export const events: SocietyEvent[] = [
 ];
 
 export function eventDateLabel(event: SocietyEvent) {
+  if (event.hideDate) return undefined;
   if (event.dateLabel) return event.dateLabel;
   if (!event.date) return "Date to be announced";
   if (/^\d{4}$/.test(event.date)) return event.date;

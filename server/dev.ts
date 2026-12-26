@@ -15,7 +15,8 @@ function localLimiter(limit: number): RateLimiter {
   };
 }
 const env: ChatEnv = {
-  GROQ_API_KEY: process.env.GROQ_API_KEY,
+  GEMINI_API_KEY: process.env.GEMINI_API_KEY,
+  GEMINI_MODEL: process.env.GEMINI_MODEL,
   CHAT_ENABLED: process.env.CHAT_ENABLED ?? "false",
   CHAT_RATE_LIMIT: localLimiter(6),
   SITE_RATE_LIMIT: localLimiter(60),

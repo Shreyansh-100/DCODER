@@ -7,7 +7,7 @@ const allowed = {
   },
 };
 const env: ChatEnv = {
-  GROQ_API_KEY: "server-test-key",
+  GEMINI_API_KEY: "server-test-key",
   CHAT_ENABLED: "true",
   CHAT_RATE_LIMIT: allowed,
   SITE_RATE_LIMIT: allowed,
@@ -28,32 +28,63 @@ const request = (
   });
 const sse = () =>
   new Response(
-    'data: {"choices":[{"delta":{"content":"Hello human"}}]}\n\ndata: [DONE]\n\n',
+    'data: {"candidates":[{"content":{"parts":[{"text":"private reasoning","thought":true},{"text":"Hello human"}]},"finishReason":"STOP"}]}\r\n\r\n',
     { headers: { "Content-Type": "text/event-stream" } },
   );
-test("streams provider response, protects secret and fixes model/prompt/token limits", async () => {
+test("streams Gemini text and completion through LangGraph with mapped conversation roles", async () => {
   let payload: any;
   const chat = createChatHandler(async (url, init) => {
-    assert.equal(url, "https://api.groq.com/openai/v1/chat/completions");
     assert.equal(
-      new Headers(init?.headers).get("Authorization"),
-      "Bearer server-test-key",
+      url,
+      "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:streamGenerateContent?alt=sse",
+    );
+    assert.equal(
+      new Headers(init?.headers).get("x-goog-api-key"),
+      "server-test-key",
     );
     payload = JSON.parse(init!.body as string);
     return sse();
   });
-  const response = await chat(request(), env);
-  assert.equal(response.status, 200);
-  assert.match(await response.text(), /Hello human/);
-  assert.equal(payload.max_completion_tokens, 384);
-  assert.equal(payload.model, "openai/gpt-oss-20b");
-  assert.equal(payload.messages[0].role, "system");
-  assert.equal(payload.stream, true);
-  assert.ok(
-    !JSON.stringify(Object.fromEntries(response.headers)).includes(
-      "server-test-key",
-    ),
+  const response = await chat(
+    request({
+      messages: [
+        { role: "user", content: "Hello" },
+        { role: "assistant", content: "Hi!" },
+        { role: "user", content: "Explain race conditions" },
+      ],
+    }),
+    env,
   );
+  assert.equal(response.status, 200);
+  assert.equal(
+    await response.text(),
+    'data: {"response":"Hello human"}\n\ndata: [DONE]\n\n',
+  );
+  assert.equal(payload.generationConfig.maxOutputTokens, 768);
+  assert.match(payload.systemInstruction.parts[0].text, /D_CODER OS/);
+  assert.deepEqual(payload.contents, [
+    { role: "user", parts: [{ text: "Hello" }] },
+    { role: "model", parts: [{ text: "Hi!" }] },
+    { role: "user", parts: [{ text: "Explain race conditions" }] },
+  ]);
+});
+test("does not report a truncated Gemini stream as complete", async () => {
+  const chat = createChatHandler(
+    async () =>
+      new Response(
+        'data: {"candidates":[{"content":{"parts":[{"text":"Partial answer"}]}}]}\n\n',
+        {
+          headers: { "Content-Type": "text/event-stream" },
+        },
+      ),
+  );
+  const response = await chat(request(), env);
+  const reader = response.body!.getReader();
+  assert.match(
+    new TextDecoder().decode((await reader.read()).value),
+    /Partial answer/,
+  );
+  await assert.rejects(reader.read(), /Connection interrupted/);
 });
 test("validates roles, body size, length, alternating history, controls and extra fields", async () => {
   let calls = 0;
@@ -142,7 +173,7 @@ test("enforces both bound rate limits and fails closed without configuration", a
     503,
   );
   assert.equal(
-    (await chat(request(), { ...env, GROQ_API_KEY: undefined })).status,
+    (await chat(request(), { ...env, GEMINI_API_KEY: undefined })).status,
     503,
   );
   assert.equal(called, 0);

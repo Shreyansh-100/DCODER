@@ -22,12 +22,14 @@ export function EventRecord({
         {event.coverImage && (
           <img
             src={event.coverImage}
-            alt={`Abstract illustration for ${event.shortName ?? event.name}`}
+            alt={event.coverImageAlt ?? `Abstract illustration for ${event.shortName ?? event.name}`}
           />
         )}
-        <div className="event-record-date mono blue">
-          <EventWhen event={event} />
-        </div>
+        {!event.hideDate && (
+          <div className="event-record-date mono blue">
+            <EventWhen event={event} />
+          </div>
+        )}
         <h2 id={titleId}>{event.name}</h2>
         <p className="event-record-category mono">{event.category}</p>
         {event.provisionalTitle && (

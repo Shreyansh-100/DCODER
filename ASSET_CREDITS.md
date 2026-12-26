@@ -59,9 +59,16 @@ The updated local faculty folder also supplies `11.jpg` and `22.jpg`, copied unc
 
 Timeline cards adapt the HTML/CSS supplied by the user from https://uiverse.io/ilkhoeri/smooth-quail-87 by ilkhoeri (MIT). Author/license comments are retained at the top of `src/components/TimelineCard.tsx` and `TimelineCard.css`. The frosted frame, terminal header, clipboard morph, pink command accent and eight-second stepped typing effect are preserved. Local changes scope class names, populate the seven supplied milestones, wrap readable long-form content, implement clipboard copying and disable/pause decorative motion for reduced motion, hidden tabs and off-screen cards.
 
-## Content-specific Home illustrations
+## Home feature illustrations
 
-The latest Home card previews retain the user-selected Aura-inspired window frame but replace the former generic boards with original inline SVG compositions: a connected idea network (Our DNA), workshop/challenge/hackathon progression (The Arena), a research sheet and wireframe prototype (The Lab), and a collaboration scene (The Culture). The Culture scene depicts a shared laptop, conversation bubbles and collaborative cursors, without portraits. No stock or generated photographs were added.
+The four WebP assets in `public/assets/home` were made for this project with the built-in image generation tool. The shared prompt called for charcoal backgrounds, electric blue geometry, restrained glow, and compositions readable in a wide crop, with no text, people or hardware.
+
+| Card | Prompt subject |
+| --- | --- |
+| Our DNA | A braided graph of software commits splitting and rejoining |
+| The Arena | Three lanes of test cases converging on a verification mark |
+| The Lab | An experimental data plot with sample points and an uncertainty band |
+| The Culture | Three contributors’ cursors and change blocks merging into one branch |
 
 ## Lab record illustrations
 

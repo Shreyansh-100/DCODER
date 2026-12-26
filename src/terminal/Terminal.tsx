@@ -23,7 +23,21 @@ const localReplies = new Map<string, string>([
   [
     "events",
     events.length
-      ? `Events:\n${events.map((e) => `${e.status === "upcoming" ? "Upcoming · " : ""}${eventDateLabel(e)} / ${e.name}${e.provisionalTitle ? " (provisional)" : ""} / ${e.category ?? "Event"}`).join("\n")}`
+      ? `Events:\n${events
+          .map((e) => {
+            const date = eventDateLabel(e);
+            const timing = [e.status === "upcoming" ? "Upcoming" : null, date]
+              .filter(Boolean)
+              .join(" · ");
+            return [
+              timing,
+              `${e.name}${e.provisionalTitle ? " (provisional)" : ""}`,
+              e.category ?? "Event",
+            ]
+              .filter(Boolean)
+              .join(" / ");
+          })
+          .join("\n")}`
       : "Official event records are still pending.",
   ],
   [
@@ -49,6 +63,7 @@ export default function Terminal({ onClose }: { onClose: () => void }) {
   const generation = useRef(0);
   const transcript = useRef<HTMLDivElement>(null);
   const field = useRef<HTMLInputElement>(null);
+  const stopButton = useRef<HTMLButtonElement>(null);
   const tokenFrame = useRef(0);
   const pending = useRef("");
   const syncCursor = () => {
@@ -72,10 +87,11 @@ export default function Terminal({ onClose }: { onClose: () => void }) {
   }, []);
   useEffect(() => {
     transcript.current?.scrollTo({ top: transcript.current.scrollHeight });
-  }, [history]);
+  }, [history, generating]);
   useEffect(syncCursor, [input, generating]);
   useEffect(() => {
-    if (!generating) field.current?.focus();
+    if (generating) stopButton.current?.focus({ preventScroll: true });
+    else field.current?.focus({ preventScroll: true });
   }, [generating]);
   const send = async (e: FormEvent) => {
     e.preventDefault();
@@ -132,7 +148,6 @@ export default function Terminal({ onClose }: { onClose: () => void }) {
       });
     } catch (error) {
       if (mounted.current && id === generation.current) {
-        flush();
         if (error instanceof DOMException && error.name === "AbortError") {
           if (!received)
             setHistory((h) => [
@@ -197,51 +212,52 @@ export default function Terminal({ onClose }: { onClose: () => void }) {
             </div>
           ))}
         </div>
-        <form onSubmit={send}>
-          <label className="sr-only" htmlFor="terminal-input">
-            Terminal message
-          </label>
-          <span aria-hidden="true" className="terminal-prompt">
-            {"C:\\Users\\visitor>"}
-          </span>
-          <div className="terminal-entry">
-            <input
-              ref={field}
-              id="terminal-input"
-              value={input}
-              onChange={(e) => setInput(e.target.value)}
-              onSelect={syncCursor}
-              onScroll={syncCursor}
-              onKeyUp={syncCursor}
-              onPointerUp={syncCursor}
-              onFocus={syncCursor}
-              maxLength={1200}
-              autoComplete="off"
-              autoCapitalize="off"
-              spellCheck={false}
-              disabled={generating}
-            />
-            {!generating && !cursor.selected && (
-              <span
-                className="terminal-input-cursor"
-                aria-hidden="true"
-                style={{
-                  left: `clamp(0px, calc(${cursor.index}ch - ${cursor.scroll}px), calc(100% - 1ch))`,
-                }}
+        {!generating && (
+          <form onSubmit={send}>
+            <label className="sr-only" htmlFor="terminal-input">
+              Terminal message
+            </label>
+            <span aria-hidden="true" className="terminal-prompt">
+              {"C:\\Users\\visitor>"}
+            </span>
+            <div className="terminal-entry">
+              <input
+                ref={field}
+                id="terminal-input"
+                value={input}
+                onChange={(e) => setInput(e.target.value)}
+                onSelect={syncCursor}
+                onScroll={syncCursor}
+                onKeyUp={syncCursor}
+                onPointerUp={syncCursor}
+                onFocus={syncCursor}
+                maxLength={1200}
+                autoComplete="off"
+                autoCapitalize="off"
+                spellCheck={false}
               />
-            )}
-          </div>
-          <button
-            type="submit"
-            disabled={!input.trim() || generating}
-            aria-label="Send message"
-          >
-            ↵
-          </button>
-        </form>
+              {!cursor.selected && (
+                <span
+                  className="terminal-input-cursor"
+                  aria-hidden="true"
+                  style={{
+                    left: `clamp(0px, calc(${cursor.index}ch - ${cursor.scroll}px), calc(100% - 1ch))`,
+                  }}
+                />
+              )}
+            </div>
+            <button
+              type="submit"
+              disabled={!input.trim()}
+              aria-label="Send message"
+            >
+              ↵
+            </button>
+          </form>
+        )}
         <div className="terminal-controls mono">
           {generating ? (
-            <button onClick={() => engine.current.cancel()}>
+            <button ref={stopButton} onClick={() => engine.current.cancel()}>
               Stop generation ■
             </button>
           ) : (

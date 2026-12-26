@@ -35,6 +35,14 @@
   min-height: 0;
   flex: 1;
 }
+.lab-work-preview .lab-work-photo {
+  display: block;
+  width: 100%;
+  min-height: 0;
+  flex: 1;
+  object-fit: cover;
+  border-radius: 5px;
+}
 .lab-work-open {
   color: var(--text);
 }

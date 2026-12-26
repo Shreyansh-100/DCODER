@@ -211,6 +211,31 @@
   max-height: 420px;
   object-fit: contain;
 }
+.lab-record-figure.lab-record-figure--photo {
+  height: auto;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 10px;
+  padding: 18px;
+}
+.lab-record-figure .lab-work-photo {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 5px;
+}
+.lab-photo-caption {
+  color: #d0d0d0;
+  font-size: 13px;
+  line-height: 1.5;
+}
+.lab-photo-caption small {
+  display: block;
+  margin-top: 4px;
+}
+.lab-photo-caption a {
+  text-decoration: underline;
+}
 .lab-record-actions {
   padding: 24px clamp(23px, 3.8vw, 42px);
 }

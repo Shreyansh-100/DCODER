@@ -2,6 +2,17 @@ import type { ActiveProject, ArchiveEntry } from "../data/types";
 export type LabWork = ActiveProject | ArchiveEntry;
 
 export function LabWorkVisual({ work }: { work: LabWork }) {
+  if ("type" in work && work.photo) {
+    return (
+      <img
+        className="lab-work-photo"
+        src={work.photo.src}
+        alt=""
+        loading="lazy"
+        decoding="async"
+      />
+    );
+  }
   const kind =
     "type" in work
       ? work.type === "research"

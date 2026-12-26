@@ -33,6 +33,7 @@ export interface SocietyEvent {
   date?: string;
   endDate?: string;
   dateLabel?: string;
+  hideDate?: boolean;
   status?: "past" | "upcoming";
   provisionalTitle?: boolean;
   collaborators?: string[];
@@ -44,6 +45,7 @@ export interface SocietyEvent {
   shortDescription: string;
   fullDescription: string;
   coverImage?: string;
+  coverImageAlt?: string;
   gallery?: string[];
   websiteUrl?: string;
   highlights?: string[];
@@ -57,6 +59,14 @@ export interface ArchiveEntry {
   details?: string;
   date?: string;
   image?: string;
+  photo?: {
+    src: string;
+    caption: string;
+    author: string;
+    source: string;
+    license: string;
+    licenseUrl: string;
+  };
   contributors?: string[];
   outcome?: string;
   venue?: string;

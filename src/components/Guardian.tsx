@@ -1,4 +1,11 @@
-import { Suspense, useEffect, useMemo, useRef, useState } from "react";
+import {
+  Suspense,
+  useEffect,
+  useLayoutEffect,
+  useMemo,
+  useRef,
+  useState,
+} from "react";
 import { Canvas, useFrame, createPortal, useThree } from "@react-three/fiber";
 import { useGLTF } from "@react-three/drei";
 import * as THREE from "three";
@@ -12,6 +19,7 @@ function Robot({ onComplete }: { onComplete: () => void }) {
   const { viewport } = useThree();
   const elapsed = useRef(0);
   const complete = useRef(false);
+  const gait = useRef<THREE.AnimationAction | null>(null);
   const rig = useMemo(() => {
     const model = clone(scene);
     model.traverse((o) => {
@@ -31,36 +39,35 @@ function Robot({ onComplete }: { onComplete: () => void }) {
       }
     });
     const mixer = new THREE.AnimationMixer(model);
-    const clip = animations.find((a) => a.name === "Walking")!;
-    const action = mixer.clipAction(clip);
-    action.play();
+    const clip = animations.find((a) => a.name === "Walking");
+    if (!clip) throw new Error("Guardian walking animation is missing");
     const hand = model.getObjectByName("Palm1R")!;
-    return { model, mixer, hand };
+    return { model, mixer, clip, hand };
   }, [scene, animations]);
-  useEffect(
-    () => () => {
-      rig.mixer.stopAllAction();
+  useLayoutEffect(() => {
+    // Pair setup with cleanup so React's effect replay restarts the walk.
+    const action = rig.mixer.clipAction(rig.clip).reset().play();
+    gait.current = action;
+    rig.mixer.update(0);
+    return () => {
+      gait.current = null;
+      action.stop();
       rig.mixer.uncacheRoot(rig.model);
       rig.model.traverse((o) => {
         if (o instanceof THREE.Mesh) (o.material as THREE.Material).dispose();
       });
-    },
-    [rig],
-  );
+    };
+  }, [rig]);
   useFrame((_, delta) => {
-    elapsed.current += Math.min(delta, 0.05);
+    if (!root.current || !gait.current?.isRunning() || complete.current) return;
+    const step = Math.min(delta, 0.05, 4.4 - elapsed.current);
+    const distance = viewport.width + 2;
+    elapsed.current += step;
     // Ground-contact foot travel is ~3.1 model units per second at base gait.
     // Scale clip playback with traversal speed instead of sliding the pose.
-    rig.mixer.update(
-      (Math.min(delta, 0.05) * ((viewport.width + 2) / 4.4)) / 1.48,
-    );
-    if (root.current) {
-      root.current.position.x =
-        -viewport.width / 2 -
-        1 +
-        (viewport.width + 2) * (elapsed.current / 4.4);
-    }
-    if (elapsed.current >= 4.4 && !complete.current) {
+    rig.mixer.update((step * (distance / 4.4)) / 1.48);
+    root.current.position.x = distance * (elapsed.current / 4.4 - 0.5);
+    if (elapsed.current >= 4.4) {
       complete.current = true;
       onComplete();
     }
