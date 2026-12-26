@@ -1,5 +1,15 @@
 # Verification and handoff
 
+## Deployment readiness · 26 December 2026
+
+- The production build and Cloudflare Worker dry run passed on Node 22. The clean install reported zero npm advisories, and the static build contained no Gemini credential or provider endpoint.
+- All 37 browser tests and seven API tests passed. Browser coverage spans 360 to 1440 px and includes touch, keyboard, reduced motion, terminal streaming and cancellation, and navigation without WebGL.
+- All five routes returned 200 through the local Worker. Chromium screenshots and axe checks covered desktop, phone portrait and phone landscape. The tested pages and dialogs had no reported WCAG A or AA violations or horizontal overflow. Measured layout shift was 0.000 after reserving space for lazy routes, down from roughly 0.20 before the pass.
+- The final software-rendered Chromium profile measured median Home scroll intervals of 33 ms at 1440 px and 17 ms at 390 px, down from roughly 167 ms and 50 ms in the initial run. These are local SwiftShader measurements. Physical-device frame rates were outside this check.
+- A live Gemini reply streamed through the local Worker, and the terminal fallback worked under a simulated outage. The Cloudflare account still needs the Gemini secret and chat enabled for public inference. See [DEPLOYMENT.md](DEPLOYMENT.md).
+
+## Earlier releases
+
 Verified locally in Chromium on 6 December 2026. The latest user instructions supersede earlier local-WebGPU requirements. `Specs/` and `DCODER_CODEX_VISUAL_REFERENCE.html` take precedence over skill guidance; those sources and `.agents/` were preserved.
 
 ## Implemented and checked

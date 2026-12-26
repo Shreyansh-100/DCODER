@@ -49,7 +49,15 @@ export function SiteLineSpiral() {
     const update = () => {
       setPaused(!!document.querySelector(".boot, dialog[open], .guardian"));
     };
-    const observer = new MutationObserver(update);
+    const observer = new MutationObserver((changes) => {
+      // Decoding each word changes text nodes. Only overlays affect animation.
+      if (changes.some((change) =>
+        change.type === "attributes" ||
+        [...change.addedNodes, ...change.removedNodes].some(
+          (node) => node instanceof Element && node.matches(".boot, dialog, .guardian"),
+        )
+      )) update();
+    });
     observer.observe(document.body, {
       childList: true,
       subtree: true,

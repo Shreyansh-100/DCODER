@@ -34,10 +34,7 @@ export default function Home() {
                 .
               </span>
             </h1>
-            <p
-              className="hero-tagline"
-              aria-label="Think. Build. Break. Repeat."
-            >
+            <p className="hero-tagline">
               <DecryptedText text="Think." />{" "}
               <span className="hero-emphasis">
                 <DecryptedText text="Build." />
@@ -101,7 +98,7 @@ export default function Home() {
             kind: "collective",
             title: "Come for the code. Stay for the people.",
             copy: "The conversations between projects matter as much as the work itself. From late-night debugging sessions to sharing advice and celebrating small wins, we make space for people to learn together. D_CODER is a place to ask for help, offer what you know and build friendships that stay with you beyond university.",
-            to: "/about",
+            to: "/about#council",
             action: "Meet the minds behind it all",
           },
         ].map((card, index) => (

@@ -1,12 +1,9 @@
 import type { Society } from "./types";
-import { DEMO_CONTENT } from "./demo";
-import { demoContact } from "./demo-content";
 export const society: Society = {
   name: "D_CODER",
   affiliation: "Delhi Technological University",
   location: "Delhi, India",
   tagline: "Think. Build. Break. Repeat.",
-  ...(DEMO_CONTENT ? demoContact : {}),
   activities: [
     {
       title: "Development",

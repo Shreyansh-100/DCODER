@@ -1,7 +1,7 @@
 import { Suspense, useEffect, useMemo, useRef, useState } from "react";
-import { Canvas, useFrame, useThree } from "@react-three/fiber";
-import { useGLTF } from "@react-three/drei";
+import { Canvas, useFrame, useLoader, useThree } from "@react-three/fiber";
 import * as THREE from "three";
+import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import { GraphicsBoundary, webGLAvailable } from "./GraphicsBoundary";
 import { useReducedMotion } from "./hooks";
 function Model({
@@ -13,7 +13,7 @@ function Model({
   enabled: boolean;
   onOpen: () => void;
 }) {
-  const { scene } = useGLTF("/assets/models/crt.glb");
+  const { scene } = useLoader(GLTFLoader, "/assets/models/crt.glb");
   const group = useRef<THREE.Group>(null);
   const { invalidate, gl } = useThree();
   const model = useMemo(() => {

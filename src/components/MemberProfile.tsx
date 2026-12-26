@@ -26,7 +26,7 @@ export function MemberProfile({
         {member.branch && <p>{member.branch}</p>}
         {member.bio && (
           <>
-            <h3>Who I am</h3>
+            <h3>About the role</h3>
             <p>{member.bio}</p>
           </>
         )}

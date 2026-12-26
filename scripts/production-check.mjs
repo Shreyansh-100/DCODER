@@ -21,7 +21,12 @@ for (const [width, height] of [
   });
   const errors = [];
   page.on("pageerror", (e) => errors.push(e.message));
-  for (const route of ["/", "/about", "/events", "/projects"]) {
+  page.on("console", (message) => {
+    if (message.type() === "error" && !message.text().includes("503 (Service Unavailable)")) {
+      errors.push(message.text());
+    }
+  });
+  for (const route of ["/", "/about", "/events", "/projects", "/faculty"]) {
     const response = await page.goto(
       (process.env.CHECK_ORIGIN || "http://localhost:8788") + route,
     );
@@ -41,6 +46,9 @@ for (const [width, height] of [
     });
   }
   await page.goto(process.env.CHECK_ORIGIN || "http://localhost:8788");
+  await page.route("**/api/chat", (request) =>
+    request.fulfill({ status: 503, json: { error: "unavailable" } }),
+  );
   await page.getByRole("button", { name: "Open terminal" }).click();
   await page
     .getByLabel("Terminal message")
@@ -63,3 +71,9 @@ await fs.writeFile(
 );
 console.log(results);
 await browser.close();
+if (results.some((result) =>
+  result.overflow || result.errors?.length ||
+  (result.status !== undefined && result.status !== 200)
+)) {
+  process.exitCode = 1;
+}

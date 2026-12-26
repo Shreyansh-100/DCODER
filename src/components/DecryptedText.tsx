@@ -23,10 +23,12 @@ export function DecryptedText({
         offset: Number(el.dataset.decryptOffset ?? 0),
       }),
     );
-    const complete = () =>
+    const complete = () => {
+      delete node.dataset.decoding;
       parts.forEach((part) => {
         part.el.textContent = part.text;
       });
+    };
     if (reduced) {
       complete();
       return;
@@ -44,6 +46,7 @@ export function DecryptedText({
             : "01_/[+-]"[(part.offset + i + frame) % 8],
         ).join("");
     };
+    node.dataset.decoding = "true";
     paint(0);
     const start = () => {
       if (started || !visible || site?.inert) return;
@@ -114,8 +117,8 @@ export function DecryptedText({
     );
   }
   return (
-    <span className="decrypt" aria-label={text} ref={ref}>
-      <span className="decrypt-measure" aria-hidden="true">
+    <span className="decrypt" ref={ref}>
+      <span className="decrypt-measure">
         {text}
       </span>
       <span className="decrypt-live" aria-hidden="true">

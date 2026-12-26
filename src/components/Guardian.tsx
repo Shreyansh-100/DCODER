@@ -6,15 +6,15 @@ import {
   useRef,
   useState,
 } from "react";
-import { Canvas, useFrame, createPortal, useThree } from "@react-three/fiber";
-import { useGLTF } from "@react-three/drei";
+import { Canvas, useFrame, createPortal, useLoader, useThree } from "@react-three/fiber";
 import * as THREE from "three";
+import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import { clone } from "three/examples/jsm/utils/SkeletonUtils.js";
 import { createPortal as createDomPortal } from "react-dom";
 import { useReducedMotion } from "./hooks";
 import { GraphicsBoundary, webGLAvailable } from "./GraphicsBoundary";
 function Robot({ onComplete }: { onComplete: () => void }) {
-  const { scene, animations } = useGLTF("/assets/models/guardian.glb");
+  const { scene, animations } = useLoader(GLTFLoader, "/assets/models/guardian.glb");
   const root = useRef<THREE.Group>(null);
   const { viewport } = useThree();
   const elapsed = useRef(0);

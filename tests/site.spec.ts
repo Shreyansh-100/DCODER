@@ -1,9 +1,16 @@
-import { test, expect } from "@playwright/test";
+import { test, expect, type Page } from "@playwright/test";
+
+test.afterEach(async ({ page }) => {
+  expect(await page.pageErrors()).toEqual([]);
+});
+
+async function skipBoot(page: Page) {
+  await page.addInitScript(() => sessionStorage.setItem("dcoder-boot", "1"));
+}
+
 test("first boot lasts approximately seven seconds and is session-scoped", async ({
   page,
 }) => {
-  const errors: string[] = [];
-  page.on("pageerror", (e) => errors.push(e.message));
   await page.addInitScript(() => {
     const timings = { start: 0, end: 0 };
     Object.assign(window, { bootTimings: timings });
@@ -19,16 +26,18 @@ test("first boot lasts approximately seven seconds and is session-scoped", async
   });
   await page.goto("/");
   await expect(page.locator(".boot")).toBeVisible();
-  await page.waitForTimeout(400);
-  expect(
-    await page.locator(".boot canvas").evaluate((el) => {
-      const canvas = el as HTMLCanvasElement;
-      return canvas
-        .getContext("2d")!
-        .getImageData(0, 0, canvas.width, canvas.height)
-        .data.some((value, i) => i % 4 !== 3 && value > 40);
-    }),
-  ).toBe(true);
+  const canvas = page.locator(".boot canvas");
+  await expect
+    .poll(() =>
+      canvas.evaluate((el) => {
+        const canvas = el as HTMLCanvasElement;
+        return canvas
+          .getContext("2d")!
+          .getImageData(0, canvas.height - 32, canvas.width, 32)
+          .data.some((value, i) => i % 4 !== 3 && value > 40);
+      }),
+    )
+    .toBe(true);
   await expect(page.locator(".boot")).toHaveCount(0, { timeout: 9000 });
   const duration = await page.evaluate(() => {
     const t = (
@@ -40,7 +49,6 @@ test("first boot lasts approximately seven seconds and is session-scoped", async
   expect(duration).toBeLessThan(8200);
   await page.reload();
   await expect(page.locator(".boot")).toHaveCount(0);
-  expect(errors).toEqual([]);
 });
 test("Escape skips boot, restores usable content, and reduced motion skips it", async ({
   page,
@@ -55,16 +63,38 @@ test("Escape skips boot, restores usable content, and reduced motion skips it", 
   await page.reload();
   await expect(page.locator(".boot")).toHaveCount(0);
 });
-for (const width of [360, 390, 768, 1024, 1440])
+for (const width of [360, 390, 768, 844, 1024, 1440])
   test(`all routes fit and render at ${width}px`, async ({ page }) => {
-    await page.setViewportSize({ width, height: 900 });
+    await page.setViewportSize({ width, height: width === 844 ? 390 : 900 });
     await page.emulateMedia({ reducedMotion: "reduce" });
-    const errors: string[] = [];
-    page.on("pageerror", (e) => errors.push(e.message));
-    for (const path of ["/", "/about", "/events", "/projects"]) {
+    for (const path of ["/", "/about", "/events", "/projects", "/faculty"]) {
       await page.goto(path);
       await expect(page.locator("h1")).toBeVisible();
       await expect(page.locator("footer")).toBeVisible();
+      await expect(page.locator("nav a[aria-current=page]")).toHaveAttribute(
+        "href",
+        path,
+      );
+      await expect(page.locator(".guardian")).toHaveCount(0);
+      await expect(
+        page.locator('a[href*="example.com"], a[href*="dcoder.example"]'),
+      ).toHaveCount(0);
+      await page.evaluate(() => document.fonts.ready);
+      const overflow = await page
+        .locator("h1, .header, .page-intro, .hero-side, .home-feature-card")
+        .evaluateAll((nodes) =>
+          nodes
+            .filter((el) => {
+              const rect = el.getBoundingClientRect();
+              return (
+                rect.left < -1 ||
+                rect.right > innerWidth + 1 ||
+                el.scrollWidth > el.clientWidth + 1
+              );
+            })
+            .map((el) => el.className || el.tagName),
+        );
+      expect(overflow, path).toEqual([]);
       await expect(page.locator(".boot")).toHaveCount(0);
       expect(
         await page.evaluate(
@@ -72,7 +102,6 @@ for (const width of [360, 390, 768, 1024, 1440])
         ),
       ).toBe(true);
     }
-    expect(errors).toEqual([]);
   });
 test("terminal opens immediately, handles fallback/commands and restores focus", async ({
   page,
@@ -141,6 +170,12 @@ test("mobile navigation changes route, closes menu, and updates active state", a
     "false",
   );
   await expect(page.locator("h1")).toContainText("Always");
+  await page.getByRole("button", { name: "Menu" }).click();
+  await expect(
+    page.getByRole("navigation").getByRole("link").last(),
+  ).toContainText("Faculty");
+  await page.keyboard.press("Escape");
+  await expect(page.getByRole("button", { name: "Menu" })).toBeFocused();
 });
 test("missing WebGL preserves a keyboard-accessible terminal", async ({
   page,
@@ -148,6 +183,7 @@ test("missing WebGL preserves a keyboard-accessible terminal", async ({
   await page.addInitScript(() => {
     const original = HTMLCanvasElement.prototype.getContext;
     HTMLCanvasElement.prototype.getContext = function (
+      this: HTMLCanvasElement,
       type: string,
       ...args: unknown[]
     ) {
@@ -158,15 +194,24 @@ test("missing WebGL preserves a keyboard-accessible terminal", async ({
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/");
   await expect(page.getByText("3D graphics unavailable.")).toBeVisible();
-  await page.getByRole("button", { name: "Open terminal" }).click();
-  await expect(page.getByRole("dialog")).toBeVisible();
+  await page.getByRole("button", { name: "Open terminal" }).press("Enter");
+  await expect(page.getByLabel("Terminal message")).toBeFocused();
 });
-test("guardian renders and unmounts on scroll", async ({ page }) => {
-  await page.addInitScript(() => sessionStorage.setItem("dcoder-boot", "1"));
+test("the Lab guardian plays without blocking scrolling and can be dismissed", async ({
+  page,
+}) => {
+  await skipBoot(page);
   await page.goto("/about");
-  await expect(page.locator(".guardian")).toBeVisible();
-  await page.waitForTimeout(600);
+  await expect(page.locator("h1")).toBeVisible();
+  await expect(page.locator(".guardian")).toHaveCount(0);
+  const model = page.waitForResponse("**/guardian.glb");
+  await page.goto("/projects");
+  expect((await model).ok()).toBe(true);
+  await expect(page.locator(".guardian canvas")).toBeVisible();
   await page.mouse.wheel(0, 180);
+  await expect.poll(() => page.evaluate(() => scrollY)).toBeGreaterThan(40);
+  await expect(page.locator(".guardian")).toBeVisible();
+  await page.keyboard.press("Escape");
   await expect(page.locator(".guardian")).toHaveCount(0);
 });
 
@@ -228,7 +273,8 @@ test("verified-record components expand fixture events, council and project doss
     await page.route(`**/src/data/${name}.ts*`, (route) =>
       route.fulfill({
         contentType: "application/javascript",
-        body: `export const ${name} = ${JSON.stringify(records)};`,
+        body: `export const ${name} = ${JSON.stringify(records)};
+               ${name === "events" ? "export const eventDateLabel = event => event.date;" : ""}`,
       }),
     );
   await page.goto("/events");
@@ -241,9 +287,7 @@ test("verified-record components expand fixture events, council and project doss
   await page.keyboard.press("Escape");
   await page.goto("/about");
   await page.getByRole("button", { name: "Next member" }).click();
-  await page
-    .getByRole("button", { name: "Open TEST ONLY member B, Test role B" })
-    .click();
+  await page.getByRole("button", { name: /TEST ONLY member B/ }).click();
   await expect(page.getByRole("dialog")).toContainText("Test introduction B");
   await page.keyboard.press("Escape");
   await page.goto("/projects");
@@ -256,7 +300,8 @@ test("verified-record components expand fixture events, council and project doss
 test("actual CRT canvas responds to the pointer and returns to neutral", async ({
   page,
 }) => {
-  await page.addInitScript(() => sessionStorage.setItem("dcoder-boot", "1"));
+  await skipBoot(page);
+  await page.setViewportSize({ width: 960, height: 680 });
   await page.goto("/");
   const canvas = page.locator(".computer canvas");
   await canvas.waitFor();
@@ -282,7 +327,8 @@ test("actual CRT canvas responds to the pointer and returns to neutral", async (
 test("locked typography, palette and on-demand scene remain stable at rest", async ({
   page,
 }) => {
-  await page.addInitScript(() => sessionStorage.setItem("dcoder-boot", "1"));
+  await skipBoot(page);
+  await page.setViewportSize({ width: 960, height: 680 });
   await page.goto("/");
   await page.locator(".computer canvas").waitFor();
   await page.mouse.move(5, 5);
@@ -330,59 +376,63 @@ for (const width of [1440, 390])
       Object.defineProperty(navigator, "gpu", {
         configurable: true,
         get() {
-          throw new Error("Terminal must not access GPU");
+          throw new Error("Terminal must not access WebGPU");
         },
       });
       const original = window.fetch;
       window.fetch = async (input, init) => {
-        if (input === "/api/chat") {
-          let timer: ReturnType<typeof setTimeout>;
-          return new Response(
-            new ReadableStream({
-              start(c) {
-                c.enqueue(
-                  new TextEncoder().encode(
-                    'data: {"choices":[{"delta":{"content":"Hello from the stream"}}]}\n\n',
-                  ),
-                );
-                timer = setTimeout(() => {
-                  c.enqueue(
-                    new TextEncoder().encode(
-                      'data: {"choices":[{"delta":{"content":" — finished."}}]}\n\ndata: [DONE]\n\n',
-                    ),
-                  );
-                  c.close();
-                }, 2000);
-                init?.signal?.addEventListener(
-                  "abort",
-                  () => {
-                    clearTimeout(timer);
-                    c.error(new DOMException("Stopped", "AbortError"));
-                  },
-                  { once: true },
-                );
-              },
-              cancel() {
-                clearTimeout(timer);
-              },
-            }),
-            { headers: { "Content-Type": "text/event-stream" } },
-          );
-        }
-        return original(input, init);
+        if (input !== "/api/chat") return original(input, init);
+        return new Response(
+          new ReadableStream({
+            start(controller) {
+              const send = (s: string) =>
+                controller.enqueue(new TextEncoder().encode(s));
+              send('data: {"response":"First chunk"}\n\n');
+              window.addEventListener(
+                "finish-stream",
+                () => {
+                  if (init?.signal?.aborted) return;
+                  send('data: {"response":" and last."}\n\ndata: [DONE]\n\n');
+                  controller.close();
+                },
+                { once: true },
+              );
+              init?.signal?.addEventListener(
+                "abort",
+                () =>
+                  controller.error(new DOMException("Stopped", "AbortError")),
+                { once: true },
+              );
+            },
+          }),
+          { headers: { "Content-Type": "text/event-stream" } },
+        );
       };
     });
     await page.goto("/");
     await page.getByRole("button", { name: "Open terminal" }).click();
-    await page.getByLabel("Terminal message").fill("Talk to me");
-    await page.getByLabel("Terminal message").press("Enter");
-    await expect(page.locator(".assistant")).toContainText(
-      "Hello from the stream",
-    );
-    await expect(page.locator(".assistant")).not.toContainText("finished");
-    await page.getByRole("button", { name: "Stop generation" }).click();
-    await expect(page.getByLabel("Terminal message")).toBeEnabled();
-    await expect(page.getByLabel("Terminal message")).toBeFocused();
+    const input = page.getByLabel("Terminal message");
+    const stop = page.getByRole("button", { name: "Stop generation" });
+    const prompt = page.locator(".terminal-prompt");
+    for (const cancel of [false, true]) {
+      await input.fill("Talk to me");
+      await input.press("Enter");
+      const reply = page.locator(".assistant").last();
+      await expect(reply).toHaveText("First chunk");
+      await expect(stop).toBeFocused();
+      await expect(prompt).toHaveCount(0);
+      await expect(input).toHaveCount(0);
+      if (cancel) await stop.click();
+      else
+        await page.evaluate(() =>
+          window.dispatchEvent(new Event("finish-stream")),
+        );
+      await expect(input).toBeFocused();
+      await expect(prompt).toHaveText("C:\\Users\\visitor>");
+      await expect(reply).toHaveText(
+        cancel ? "First chunk" : "First chunk and last.",
+      );
+    }
     await page.keyboard.press("Escape");
     await expect(page.getByRole("dialog")).toHaveCount(0);
   });
@@ -393,6 +443,16 @@ test("quota fallback remains usable and the next request can recover", async ({
   let count = 0;
   await page.route("**/api/chat", (route) => {
     count++;
+    if (count === 2) {
+      expect(route.request().postDataJSON().messages).toEqual([
+        { role: "user", content: "hello" },
+        {
+          role: "assistant",
+          content: expect.stringContaining("Another human"),
+        },
+        { role: "user", content: "hello again" },
+      ]);
+    }
     return route.fulfill(
       count === 1
         ? {
@@ -422,182 +482,100 @@ test("quota fallback remains usable and the next request can recover", async ({
   );
   expect(count).toBe(2);
 });
-for (const width of [1440, 390])
-  test(`homepage stacks overlap naturally and remain readable at ${width}px`, async ({
+for (const width of [1440, 390]) {
+  test(`Home and Lab cards enter from alternating sides in both scroll directions at ${width}px`, async ({
     page,
   }) => {
     await page.setViewportSize({ width, height: 900 });
-    await page.addInitScript(() => sessionStorage.setItem("dcoder-boot", "1"));
-    await page.goto("/");
-    const slots = page.locator(".home-stack > .scroll-stack__slot");
-    await expect(slots).toHaveCount(3);
-    await page.evaluate(() => {
-      const s = document.querySelector(".home-stack > .scroll-stack__slot")!;
-      window.scrollTo(
-        0,
-        s.getBoundingClientRect().top + scrollY + s.clientHeight * 0.85,
-      );
-    });
-    await page.waitForTimeout(150);
-    const scale = await slots
-      .first()
-      .locator(".scroll-stack-card")
-      .evaluate((e) => getComputedStyle(e).transform);
-    expect(scale).not.toBe("none");
-    expect(scale).not.toContain("matrix(1, 0, 0, 1");
-    expect(
-      await page.evaluate(
-        () => document.documentElement.scrollWidth <= innerWidth,
-      ),
-    ).toBe(true);
-    await page.screenshot({
-      path: `artifacts/original-effects/stack-${width}.png`,
-    });
-    await page.emulateMedia({ reducedMotion: "reduce" });
-    await expect(slots.first()).toHaveCSS("position", "relative");
-  });
-test("arc cursor preserves native controls and stops drawing when idle", async ({
-  page,
-}) => {
-  await page.setViewportSize({ width: 1440, height: 900 });
-  await page.addInitScript(() => sessionStorage.setItem("dcoder-boot", "1"));
-  await page.goto("/");
-  await page.locator(".computer canvas").waitFor();
-  await page.waitForTimeout(1200);
-  const arc = page.locator(".arc-cursor");
-  await expect(arc).toHaveCount(1);
-  await expect(page.locator(".magnet")).toHaveCount(0);
-  await page.mouse.move(600, 170);
-  for (let i = 0; i < 12; i++) {
-    await page.mouse.move(600 + i * 16, 170 + i * 2);
-    await page.waitForTimeout(12);
-  }
-  await expect(arc).toHaveAttribute("data-active", "true");
-  const ink = await arc.evaluate((el) => {
-    const c = el as HTMLCanvasElement;
-    return c
-      .getContext("2d")!
-      .getImageData(0, 0, c.width, c.height)
-      .data.some((n, i) => i % 4 === 3 && n > 0);
-  });
-  expect(ink).toBe(true);
-  await page.waitForTimeout(450);
-  await expect(arc).toHaveAttribute("data-active", "false");
-  const frames = await arc.getAttribute("data-frames");
-  await page.waitForTimeout(250);
-  expect(await arc.getAttribute("data-frames")).toBe(frames);
-  const heading = await page.locator("h1").boundingBox();
-  await page.mouse.move(heading!.x + 20, heading!.y + 20);
-  await expect(arc).toHaveAttribute("data-active", "false");
-  await page.emulateMedia({ reducedMotion: "reduce" });
-  await expect(arc).toBeHidden();
-  await page.getByRole("button", { name: "Open terminal" }).focus();
-  await page.keyboard.press("Enter");
-  await expect(page.getByRole("dialog")).toBeVisible();
-  await expect(page.getByLabel("Terminal message")).toBeFocused();
-});
-
-for (const width of [1440, 390])
-  test(`event and work collections stack with test-only records at ${width}px`, async ({
-    page,
-  }) => {
-    await page.setViewportSize({ width, height: 900 });
-    await page.addInitScript(() => sessionStorage.setItem("dcoder-boot", "1"));
-    const events = Array.from({ length: 6 }, (_, i) => ({
-      id: `fixture-${i}`,
-      name: `TEST ONLY event ${i + 1}`,
-      date: "2026-01-10",
-      shortDescription:
-        "Test collection layout. Not a published society record.",
-      fullDescription: "Test details.",
-    }));
-    const archive = Array.from({ length: 3 }, (_, i) => ({
-      id: `fixture-work-${i}`,
-      type: "project",
-      title: `TEST ONLY archive ${i + 1}`,
-      summary: "Test archive composition.",
-      details: "Test details.",
-    }));
-    const projects = Array.from({ length: 3 }, (_, i) => ({
-      id: `fixture-project-${i}`,
-      title: `TEST ONLY project ${i + 1}`,
-      summary: "Test project composition.",
-      status: "Test status",
-    }));
-    for (const [name, records] of Object.entries({ events, archive, projects }))
-      await page.route(`**/src/data/${name}.ts*`, (r) =>
-        r.fulfill({
-          contentType: "application/javascript",
-          body: `export const ${name}=${JSON.stringify(records)};`,
-        }),
-      );
-    for (const [route, selector] of [
-      ["/events", ".arena-stack"],
-      ["/projects", ".lab-stack"],
-    ]) {
-      await page.goto(route);
-      const slots = page.locator(`${selector} > .scroll-stack__slot`);
-      await expect(slots).toHaveCount(3);
-      await page.evaluate((selector) => {
-        const s = document.querySelector(selector + " > .scroll-stack__slot")!;
-        window.scrollTo(
-          0,
-          s.getBoundingClientRect().top + scrollY + s.clientHeight * 0.8,
+    await skipBoot(page);
+    for (const path of ["/", "/projects"]) {
+      await page.goto(path);
+      const entries = page.locator(".side-entrance");
+      await expect(entries).toHaveCount(path === "/" ? 4 : 7);
+      await page.evaluate(() => document.fonts.ready);
+      for (const i of [0, 1]) {
+        const entry = entries.nth(i);
+        await expect(entry).toHaveAttribute(
+          "data-entry-from",
+          i ? "left" : "right",
         );
-      }, selector);
-      await page.waitForTimeout(200);
+        const moveTo = async (edge: "top" | "center" | "bottom") => {
+          await entry.evaluate((el, edge) => {
+            const rect = el.getBoundingClientRect();
+            const y =
+              edge === "top"
+                ? 70 - rect.height
+                : edge === "bottom"
+                  ? innerHeight - 70
+                  : (innerHeight - rect.height) / 2;
+            window.scrollBy(0, rect.top - y);
+          }, edge);
+          if (edge === "center") {
+            await expect(entry).toHaveCSS("transform", "none");
+            await expect(entry).toHaveCSS("opacity", "1");
+          } else {
+            await expect
+              .poll(() =>
+                entry.evaluate((el) =>
+                  Math.sign(
+                    new DOMMatrixReadOnly(getComputedStyle(el).transform).m41,
+                  ),
+                ),
+              )
+              .toBe(i ? -1 : 1);
+          }
+        };
+        await moveTo("bottom");
+        await moveTo("center");
+        await moveTo("top");
+        await moveTo("center");
+      }
       expect(
         await page.evaluate(
           () => document.documentElement.scrollWidth <= innerWidth,
         ),
       ).toBe(true);
-      await page.screenshot({
-        path: `artifacts/original-effects/${route.slice(1)}-fixture-${width}.png`,
-      });
-      await expect(slots.first()).toHaveCSS("position", "sticky");
     }
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await expect(page.locator(".side-entrance").last()).toHaveCSS(
+      "transform",
+      "none",
+    );
   });
-test("coarse touch retains native controls without an arc or background loop", async ({
-  browser,
-}) => {
-  const context = await browser.newContext({
-    viewport: { width: 390, height: 844 },
-    hasTouch: true,
-    isMobile: true,
-    reducedMotion: "reduce",
+
+  test(`Arena stacks past event pairs and disables pinning for reduced motion at ${width}px`, async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width, height: 900 });
+    await skipBoot(page);
+    await page.goto("/events");
+    const slots = page.locator('[data-event-state="past"] .scroll-stack__slot');
+    await expect(slots).toHaveCount(3);
+    await expect(slots.first()).toHaveCSS("position", "sticky");
+    await slots
+      .nth(1)
+      .evaluate((el) =>
+        window.scrollBy(0, el.getBoundingClientRect().top - innerHeight * 0.4),
+      );
+    await expect(slots.first().locator(".scroll-stack-card")).not.toHaveCSS(
+      "transform",
+      "none",
+    );
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await expect(slots.first()).toHaveCSS("position", "relative");
+    await expect(slots.first().locator(".scroll-stack-card")).toHaveCSS(
+      "transform",
+      "none",
+    );
   });
-  const page = await context.newPage();
-  await page.goto("http://localhost:5173");
-  await expect(page.locator(".arc-cursor")).toBeHidden();
-  await page.getByRole("button", { name: "Open terminal" }).tap();
-  await expect(page.getByRole("dialog")).toBeVisible();
-  await expect(page.getByLabel("Terminal message")).toBeEnabled();
-  expect(
-    await page.locator(".horizon-bloom").getAttribute("data-frames"),
-  ).toBeNull();
-  await context.close();
-});
+}
 
 for (const width of [1440, 390])
   test(`curved council wall supports navigation, dossiers, drag and page scrolling at ${width}px`, async ({
     page,
   }) => {
     await page.setViewportSize({ width, height: 900 });
-    await page.addInitScript(() => sessionStorage.setItem("dcoder-boot", "1"));
-    const records = Array.from({ length: 5 }, (_, i) => ({
-      id: `fixture-member-${i}`,
-      name: `TEST ONLY member ${i + 1}`,
-      position: `Test role ${i + 1}`,
-      branch: "Test branch",
-      bio: `Test introduction ${i + 1}`,
-      photo: `data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="400" height="500"><rect width="400" height="500" fill="#${["243945", "33383e", "31454a", "373743", "2e393d"][i]}"/><text x="28" y="240" fill="#c4d5dc" font-family="monospace" font-size="26">TEST ONLY IMAGE ${i + 1}</text></svg>`)}`,
-    }));
-    await page.route("**/src/data/council.ts*", (r) =>
-      r.fulfill({
-        contentType: "application/javascript",
-        body: `export const council=${JSON.stringify(records)};`,
-      }),
-    );
+    await skipBoot(page);
     await page.goto("/about");
     const wall = page.getByRole("region", { name: "Core council" });
     await wall.scrollIntoViewIfNeeded();
@@ -605,18 +583,18 @@ for (const width of [1440, 390])
     await wall.getByRole("button", { name: "Next member" }).click();
     await expect(wall.getByRole("status")).toHaveText("2 / 5");
     const member = wall.getByRole("button", {
-      name: "Open TEST ONLY member 2, Test role 2",
+      name: /Shreyansh Verma/,
     });
     await member.focus();
     await page.keyboard.press("Enter");
-    await expect(page.getByRole("dialog")).toContainText("Test introduction 2");
+    await expect(page.getByRole("dialog")).toContainText("Shreyansh Verma");
     await page.keyboard.press("Escape");
     await expect(member).toBeFocused();
     await page.keyboard.press("ArrowRight");
     await expect(wall.getByRole("status")).toHaveText("3 / 5");
     await expect(
       wall.getByRole("button", {
-        name: "Open TEST ONLY member 3, Test role 3",
+        name: /Shreyansh Dayal/,
       }),
     ).toBeFocused();
     await page.waitForTimeout(650);
@@ -629,14 +607,11 @@ for (const width of [1440, 390])
     await page.mouse.up();
     await expect(wall.getByRole("status")).not.toHaveText("3 / 5");
     await expect(page.getByRole("dialog")).toHaveCount(0);
-    await page.waitForTimeout(600);
-    await page.screenshot({
-      path: `artifacts/original-effects/council-${width}.png`,
-    });
     const before = await page.evaluate(() => scrollY);
     await page.mouse.wheel(0, 140);
-    await page.waitForTimeout(200);
-    expect(await page.evaluate(() => scrollY)).toBeGreaterThan(before);
+    await expect
+      .poll(() => page.evaluate(() => scrollY))
+      .toBeGreaterThan(before);
     expect(
       await page.evaluate(
         () => document.documentElement.scrollWidth <= innerWidth,
@@ -655,96 +630,113 @@ for (const width of [1440, 390])
     ).toBe(frame);
   });
 
-test("horizon is decorative, settles at rest and suspends offscreen", async ({
+test("spiral reacts to the pointer, clears navigation and pauses behind dialogs or for reduced motion", async ({
   page,
 }) => {
-  await page.addInitScript(() => sessionStorage.setItem("dcoder-boot", "1"));
-  await page.goto("/");
-  await page.locator(".computer canvas").waitFor();
-  await page.waitForTimeout(1200);
-  const horizon = page.locator(".horizon-bloom");
-  await expect(horizon).toHaveAttribute("aria-hidden", "true");
-  await page.mouse.move(1250, 180);
-  await page.waitForTimeout(1600);
-  const atRest = await horizon.getAttribute("data-frames");
-  await page.waitForTimeout(200);
-  expect(await horizon.getAttribute("data-frames")).toBe(atRest);
-  await page.locator(".computer").dispatchEvent("pointermove", {
-    pointerType: "mouse",
-    clientX: 1000,
-    clientY: 450,
+  await skipBoot(page);
+  await page.setViewportSize({ width: 900, height: 640 });
+  await page.addInitScript(() => {
+    const gl = WebGL2RenderingContext.prototype;
+    const uniform = gl.uniform4f;
+    gl.uniform4f = function (location, x, y, z, w) {
+      const el = this.canvas;
+      if (
+        el instanceof HTMLCanvasElement &&
+        el.classList.contains("line-spiral-canvas")
+      ) {
+        el.dataset.renders = String(Number(el.dataset.renders ?? 0) + 1);
+        el.dataset.lift = String(z);
+      }
+      return uniform.call(this, location, x, y, z, w);
+    };
   });
-  await page.waitForTimeout(150);
-  expect(await horizon.getAttribute("data-frames")).toBe(atRest);
-  await page.evaluate(() => window.scrollTo(0, 1700));
-  await expect(horizon).toHaveAttribute("data-visible", "false");
-  const offscreen = await horizon.getAttribute("data-frames");
-  await page.mouse.move(100, 200);
-  await page.waitForTimeout(200);
-  expect(await horizon.getAttribute("data-frames")).toBe(offscreen);
-  await page.emulateMedia({ reducedMotion: "reduce" });
-  await expect(horizon.locator(".horizon-bloom__sun")).toHaveCSS(
-    "transform",
-    "none",
+  await page.goto("/");
+  const spiral = page.locator(".site-line-spiral");
+  await expect(spiral).toHaveAttribute("aria-hidden", "true");
+  await expect(spiral).toHaveCSS("pointer-events", "none");
+  await expect(page.locator(".arc-cursor, .glow-cursor")).toHaveCount(0);
+  const header = await page.locator(".header").boundingBox();
+  const top = await spiral.evaluate((el) =>
+    parseFloat(getComputedStyle(el).getPropertyValue("--spiral-nav-clearance")),
   );
+  expect(top).toBeCloseTo(header!.height, 0);
+  const canvas = spiral.locator("canvas");
+  await page.mouse.move(600, 240);
+  await expect
+    .poll(async () => Number(await canvas.getAttribute("data-lift")))
+    .toBeGreaterThan(0);
+  const expectPaused = async () => {
+    // Let a queued frame and any change to motion preferences take effect.
+    await page.evaluate(
+      () =>
+        new Promise<void>((resolve) =>
+          requestAnimationFrame(() => requestAnimationFrame(() => resolve())),
+        ),
+    );
+    const count = await canvas.getAttribute("data-renders");
+    await page.waitForTimeout(300);
+    expect(await canvas.getAttribute("data-renders")).toBe(count);
+  };
+  await page.getByRole("button", { name: "Open terminal" }).click();
+  await expect(page.getByRole("dialog")).toBeVisible();
+  await expectPaused();
+  const count = await canvas.getAttribute("data-renders");
+  await page.keyboard.press("Escape");
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+  await expect(canvas).not.toHaveAttribute("data-renders", count!);
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await expectPaused();
 });
 
-test("council touch swipes navigate horizontally while vertical swipes scroll the page", async ({
-  browser,
-}) => {
-  const context = await browser.newContext({
+test.describe("native touch", () => {
+  test.use({
     viewport: { width: 390, height: 844 },
     hasTouch: true,
     isMobile: true,
     reducedMotion: "reduce",
   });
-  const page = await context.newPage();
-  const records = Array.from({ length: 5 }, (_, i) => ({
-    id: `touch-${i}`,
-    name: `TEST ONLY touch member ${i}`,
-    position: "Test role",
-    branch: "Test branch",
-    bio: "Test bio",
-  }));
-  await page.route("**/src/data/council.ts*", (r) =>
-    r.fulfill({
-      contentType: "application/javascript",
-      body: `export const council=${JSON.stringify(records)};`,
-    }),
-  );
-  await page.goto("http://localhost:5173/about");
-  const wall = page.getByRole("region", { name: "Core council" });
-  await wall.scrollIntoViewIfNeeded();
-  const box = await wall.locator(".council-carousel__stage").boundingBox();
-  const cdp = await context.newCDPSession(page);
-  const swipe = async (x: number, y: number, dx: number, dy: number) => {
-    await cdp.send("Input.dispatchTouchEvent", {
-      type: "touchStart",
-      touchPoints: [{ x, y, id: 0 }],
-    });
-    for (let i = 1; i <= 10; i++) {
+  test("terminal opens with a tap", async ({ page }) => {
+    await page.goto("/");
+    await page.getByRole("button", { name: "Open terminal" }).tap();
+    await expect(page.getByLabel("Terminal message")).toBeFocused();
+  });
+  test("horizontal swipes rotate council cards and vertical swipes scroll", async ({
+    page,
+    context,
+  }) => {
+    await page.goto("/about");
+    const wall = page.getByRole("region", { name: "Core council" });
+    await wall.scrollIntoViewIfNeeded();
+    const box = await wall.locator(".council-carousel__stage").boundingBox();
+    const cdp = await context.newCDPSession(page);
+    const swipe = async (x: number, y: number, dx: number, dy: number) => {
       await cdp.send("Input.dispatchTouchEvent", {
-        type: "touchMove",
-        touchPoints: [{ x: x + (dx * i) / 10, y: y + (dy * i) / 10, id: 0 }],
+        type: "touchStart",
+        touchPoints: [{ x, y, id: 0 }],
       });
-      await page.waitForTimeout(16);
-    }
-    await cdp.send("Input.dispatchTouchEvent", {
-      type: "touchEnd",
-      touchPoints: [],
-    });
-  };
-  await swipe(305, box!.y + 120, -230, 2);
-  await expect(wall.getByRole("status")).not.toHaveText("1 / 5");
-  await expect(page.getByRole("dialog")).toHaveCount(0);
-  const index = await wall.getByRole("status").textContent();
-  const before = await page.evaluate(() => scrollY);
-  await swipe(195, box!.y + 180, 1, -130);
-  await page.waitForTimeout(200);
-  expect(await page.evaluate(() => scrollY)).toBeGreaterThan(before + 30);
-  await expect(wall.getByRole("status")).toHaveText(index!);
-  await expect(page.locator(".arc-cursor")).toBeHidden();
-  await context.close();
+      for (let i = 1; i <= 10; i++) {
+        await cdp.send("Input.dispatchTouchEvent", {
+          type: "touchMove",
+          touchPoints: [{ x: x + (dx * i) / 10, y: y + (dy * i) / 10, id: 0 }],
+        });
+        await page.waitForTimeout(16);
+      }
+      await cdp.send("Input.dispatchTouchEvent", {
+        type: "touchEnd",
+        touchPoints: [],
+      });
+    };
+    await swipe(305, box!.y + 120, -230, 2);
+    await expect(wall.getByRole("status")).not.toHaveText("1 / 5");
+    await expect(page.getByRole("dialog")).toHaveCount(0);
+    const index = await wall.getByRole("status").textContent();
+    const before = await page.evaluate(() => scrollY);
+    await swipe(195, box!.y + 180, 1, -130);
+    await page.waitForTimeout(200);
+    expect(await page.evaluate(() => scrollY)).toBeGreaterThan(before + 30);
+    await expect(wall.getByRole("status")).toHaveText(index!);
+    await expect(page.locator(".arc-cursor")).toBeHidden();
+  });
 });
 
 test("CRT is the only terminal entry, with a small hover/focus hint", async ({
@@ -779,17 +771,21 @@ test("CRT is the only terminal entry, with a small hover/focus hint", async ({
 test("wordmark reveals slowly after boot and keeps its width stable", async ({
   page,
 }) => {
-  await page.addInitScript(() => sessionStorage.setItem("dcoder-boot", "1"));
   await page.goto("/");
+  await expect(page.locator(".boot")).toBeVisible();
   const title = page.locator(".hero-title");
   await title.waitFor();
+  await page.evaluate(() => document.fonts.ready);
   const width = await title.evaluate((el) => el.getBoundingClientRect().width);
-  await page.waitForTimeout(650);
-  expect(await page.locator(".decrypt-live").textContent()).not.toBe("D_CODER");
+  const letters = title.locator(".decrypt-live");
+  await expect(letters).toHaveCount(3);
+  expect((await letters.allTextContents()).join("")).not.toBe("D_CODER");
+  const start = Date.now();
+  await page.keyboard.press("Escape");
+  await expect(letters).toHaveText(["D", "_", "CODER"]);
+  await expect(title.locator("[data-decoding]")).toHaveCount(0);
+  expect(Date.now() - start).toBeGreaterThan(1000);
   expect(
     await title.evaluate((el) => el.getBoundingClientRect().width),
   ).toBeCloseTo(width, 0);
-  await expect(page.locator(".decrypt-live")).toHaveText("D_CODER", {
-    timeout: 3000,
-  });
 });

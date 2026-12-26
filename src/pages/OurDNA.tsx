@@ -1,5 +1,5 @@
-import { useState } from "react";
-import { Link } from "react-router-dom";
+import { useEffect, useState } from "react";
+import { Link, useLocation } from "react-router-dom";
 import { council } from "../data/council";
 import { history } from "../data/history";
 import type { Member } from "../data/types";
@@ -10,6 +10,16 @@ import { DecryptedText } from "../components/DecryptedText";
 import { TimelineCard } from "../components/TimelineCard";
 export default function OurDNA() {
   const [selected, setSelected] = useState<Member | null>(null);
+  const { hash } = useLocation();
+  useEffect(() => {
+    if (hash !== "#council") return;
+    const frame = requestAnimationFrame(() => {
+      const section = document.getElementById("council");
+      section?.scrollIntoView();
+      section?.focus({ preventScroll: true });
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [hash]);
   return (
     <>
       <section className="page-hero">
@@ -69,7 +79,7 @@ export default function OurDNA() {
           )}
         </div>
       </section>
-      <section className="section council">
+      <section id="council" className="section council" tabIndex={-1}>
         <div className="section-label mono">
           <span className="blue">CORE COUNCIL</span>
         </div>

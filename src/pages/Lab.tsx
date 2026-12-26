@@ -1,4 +1,5 @@
 import { lazy, Suspense, useState } from "react";
+import { Link } from "react-router-dom";
 import { archive } from "../data/archive";
 import { projects } from "../data/projects";
 import { society } from "../data/society";
@@ -112,11 +113,9 @@ export default function Lab() {
               Start a conversation ↗
             </a>
           ) : (
-            <p className="contact-pending mono">
-              OFFICIAL COLLABORATION CONTACT
-              <br />
-              TO BE ANNOUNCED
-            </p>
+            <Link className="button" to="/about#council">
+              Meet the council ↗
+            </Link>
           )}
         </div>
       </section>

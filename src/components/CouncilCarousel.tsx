@@ -81,7 +81,7 @@ export function CouncilCarousel({
         // remaining cards around a complete ring behind it.
         card.style.transform = `translate3d(${(Math.sin(angle) * radius).toFixed(2)}px,${rise.toFixed(2)}px,${((facing - 1) * radius).toFixed(2)}px) rotateY(${((angle * 180) / Math.PI).toFixed(2)}deg)`;
         card.style.opacity = String(
-          1 - 0.55 * Math.pow((1 - facing) / 2, 1.25),
+          1 - 0.32 * Math.pow((1 - facing) / 2, 1.25),
         );
         card.style.visibility = "visible";
         card.style.zIndex = String(Math.round((facing + 1) * 100));
@@ -310,7 +310,7 @@ export function CouncilCarousel({
               className="council-panel"
               tabIndex={i === index ? 0 : -1}
               aria-current={i === index ? "true" : undefined}
-              aria-label={`Open ${member.name}, ${member.position}`}
+              aria-haspopup={i === index ? "dialog" : undefined}
               onClick={() =>
                 i === index ? onSelect(member) : actions.current.go(i)
               }
@@ -320,7 +320,7 @@ export function CouncilCarousel({
                   {member.photo ? (
                     <img
                       src={member.photo}
-                      alt={member.name}
+                      alt=""
                       style={{
                         objectPosition: member.photoPosition,
                         objectFit: member.photoFit,

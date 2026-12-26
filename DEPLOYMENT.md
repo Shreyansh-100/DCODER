@@ -8,6 +8,8 @@ Create a project and a server-side API key in [Google AI Studio](https://aistudi
 
 ## Local development with a real key
 
+Use Node 22.19 or newer. Run `npx playwright install chromium` before running the browser suite on a fresh machine.
+
 Enter your key in the Git-ignored `.env` file. If the file is absent on a fresh checkout, copy `.env.example` to `.env` first. Keep the key in the backend environment and out of any `VITE_*` variable. Restart the API process after changing the file.
 
 ```sh

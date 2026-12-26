@@ -9,7 +9,7 @@ const MAX_COLORS = 8;
 const MAX_PULSES = 3;
 const MAX_LAYERS = 4;
 const MAX_RENDER_DIM = 2400;
-const BLOOM_LEVELS = 4;
+const BLOOM_LEVELS = 3;
 const INTRO_SECONDS = 2.4;
 const PULSE_SECONDS = 2.2;
 const DEFAULT_COLORS = ["#f2f5ff", "#7fb2ff", "#2f6bff"];
@@ -137,10 +137,14 @@ void main() {
     float halfWidth = uWidth * r / radius / px;
     float soft = uBlur * 0.016 * max(log(1.6 / depth), 0.0) / px;
     float edge = sqrt(soft * soft + 0.36);
+    // No strand can contribute beyond its widest possible antialiased edge.
+    float reach = max(1.3 * halfWidth, edge * 0.5) + edge;
+    if (abs(offset) * gap >= reach) continue;
     float lift = pulses(lz);
     float weight = far * dense * mix(1.0, 0.55, share) * cursor;
     vec3 lit = strand(nearest, abs(offset) * gap, layer, depth, halfWidth, edge, lz);
-    lit += strand(nearest + sign(offset), (1.0 - abs(offset)) * gap, layer, depth, halfWidth, edge, lz);
+    if ((1.0 - abs(offset)) * gap < reach)
+      lit += strand(nearest + sign(offset), (1.0 - abs(offset)) * gap, layer, depth, halfWidth, edge, lz);
     light += (lit * (1.0 + lift) + vec3(dot(lit, vec3(0.3333))) * lift * 0.8) * weight;
   }
   outColor = vec4(light, 1.0);
@@ -521,6 +525,8 @@ const LineSpiral = ({
     };
     let raf = 0;
     let last = 0;
+    let pixelBudget = 480000;
+    let slowFrames = 0;
     let visible = true;
     let alive = true;
     let lost = false;
@@ -760,7 +766,7 @@ const LineSpiral = ({
       const ratio = Math.min(
         base,
         MAX_RENDER_DIM / Math.max(width, height),
-        Math.sqrt(900000 / (width * height)),
+        Math.sqrt(pixelBudget / (width * height)),
       );
       const pixelWidth = Math.max(1, Math.round(width * ratio));
       const pixelHeight = Math.max(1, Math.round(height * ratio));
@@ -800,6 +806,18 @@ const LineSpiral = ({
         return;
       }
       const s = settingsRef.current;
+      // Adapt only after sustained missed frames, never to a single loading hitch.
+      if (last && !s.paused && !reduce && pixelBudget > 120000) {
+        slowFrames = now - last > 35 ? slowFrames + 1 : Math.max(0, slowFrames - 1);
+        if (slowFrames >= 6) {
+          slowFrames = 0;
+          pixelBudget = Math.max(120000, Math.floor(canvas.width * canvas.height / 2));
+          resize();
+          last = now;
+          raf = requestAnimationFrame(frame);
+          return;
+        }
+      }
       const dt = last ? Math.min(0.05, (now - last) / 1000) : 0;
       last = now;
       const moving = !s.paused && !reduce;
@@ -865,13 +883,7 @@ const LineSpiral = ({
         cursor.glow += (glowGoal - cursor.glow) * (1 - Math.exp(-dt / 0.3));
       }
       render();
-      const settling =
-        Math.hypot(look.vx, look.vy) > 0.0005 ||
-        Math.hypot(goalX - look.x, goalY - look.y) > 0.0005 ||
-        Math.hypot(cursor.x - trail.x, cursor.y - trail.y) > 0.0005 ||
-        cursor.energy > 0.002 ||
-        Math.abs(glowGoal - cursor.glow) > 0.002;
-      if (moving || settling) raf = requestAnimationFrame(frame);
+      if (moving) raf = requestAnimationFrame(frame);
       else last = 0;
     };
 
@@ -1014,7 +1026,6 @@ const LineSpiral = ({
     resize();
     wake();
     wakeRef.current = () => {
-      if (!raf) render();
       wake();
     };
 

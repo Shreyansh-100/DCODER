@@ -2,11 +2,21 @@
   flex-wrap: wrap;
   align-items: end;
 }
+@media (max-width: 700px) {
+  .event-section .archive-toolbar {
+    align-items: stretch;
+  }
+}
 .arena-filter {
   display: grid;
   gap: 8px;
-  width: min(100%, 360px);
+  width: 100%;
   min-width: 0;
+}
+@media (min-width: 701px) {
+  .arena-filter {
+    max-width: 360px;
+  }
 }
 .arena-filter > span {
   font-size: 12px;

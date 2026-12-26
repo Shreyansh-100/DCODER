@@ -49,7 +49,7 @@ export default function App() {
     document.title = `D_CODER — ${links.find(([path]) => path === location.pathname)?.[1] ?? "Not found"}`;
     if (!first.current) document.getElementById("main")?.focus();
     first.current = false;
-  }, [location.pathname]);
+  }, [location.pathname, location.hash]);
   return (
     <>
       <SmoothScrolling />

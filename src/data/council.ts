@@ -7,7 +7,7 @@ export const council: Member[] = [
     id: "council-president",
     name: "Rishi Shah",
     position: "PRESIDENT",
-    branch: "3rd Year Computer Science· Delhi Technological University",
+    branch: "3rd Year Computer Science · Delhi Technological University",
     bio: "The President brings the council together around shared priorities, connects project teams and helps turn ideas into a clear next step. This role supports collaboration across events, engineering and community activities, with an emphasis on making space for new contributors and keeping student-led work moving.",
     photo: "/assets/council/president.jpg",
     photoPosition: "50% 60%",

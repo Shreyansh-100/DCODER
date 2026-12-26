@@ -151,8 +151,7 @@
 .timeline .journey-card__description {
   margin: 0;
   max-width: none;
-  font-size: 14px;
-  line-height: 1.75;
+  font: 400 clamp(15px, 1.1vw, 16px)/1.65 var(--body);
   color: #ddd;
 }
 .timeline .journey-card__feedback {
