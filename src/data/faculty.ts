@@ -4,7 +4,7 @@ import type { Member } from "./types";
 // beside each record so the supplied photos can be matched to the roster.
 // Biography text below is editable placeholder copy.
 export const faculty: Member[] = [
-  // ref/faculty/PHOTO-2026-10-09-00-58-28.jpg
+  // .local/source-material/ref/faculty/PHOTO-2026-10-09-00-58-28.jpg
   {
     id: "faculty-01",
     name: "Dr. Ashish Kumar",
@@ -13,7 +13,7 @@ export const faculty: Member[] = [
     bio: "Student-led engineering benefits from thoughtful guidance, practical questions and a clear project direction. Areas of support include shaping an initial idea, reviewing technical choices and encouraging teams to explain the reasoning behind their work.",
     photo: "/assets/faculty/faculty-01.jpg",
   },
-  // ref/faculty/PHOTO-2026-10-09-00-58-01.jpg
+  // .local/source-material/ref/faculty/PHOTO-2026-10-09-00-58-01.jpg
   {
     id: "faculty-02",
     name: "Dr. Yeshwant Singh",
@@ -22,7 +22,7 @@ export const faculty: Member[] = [
     bio: "Experimentation and careful review help turn an interesting question into a useful investigation. From defining a manageable problem to discussing results, the emphasis is on helping students connect concepts with practical work, ask better questions and document what they learn along the way.",
     photo: "/assets/faculty/faculty-02.jpg",
   },
-  // ref/faculty/PHOTO-2026-10-09-00-33-23.jpg
+  // .local/source-material/ref/faculty/PHOTO-2026-10-09-00-33-23.jpg
   {
     id: "faculty-03",
     name: "Mr. Sankulp Khera",
@@ -32,7 +32,7 @@ export const faculty: Member[] = [
     photo: "/assets/faculty/faculty-03.jpg",
     photoPosition: "50% 40%",
   },
-  // ref/faculty/PHOTO-2026-10-09-00-33-22.jpg
+  // .local/source-material/ref/faculty/PHOTO-2026-10-09-00-33-22.jpg
   {
     id: "faculty-04",
     name: "Mr. Shubham",
@@ -41,9 +41,9 @@ export const faculty: Member[] = [
     bio: "Curiosity, independent thinking and constructive discussion give students room to develop their own approach to a problem. Support can include reviewing project proposals, exploring alternative approaches and helping teams identify a useful next experiment while keeping their goals, constraints and learning outcomes clear.",
     photo: "/assets/faculty/faculty-04.jpg",
   },
-  // ref/faculty/Copy of Your paragraph text (1).png
+  // .local/source-material/ref/faculty/Copy of Your paragraph text (1).png
   
-  // ref/faculty/11.jpg
+  // .local/source-material/ref/faculty/11.jpg
   {
     id: "faculty-06",
     name: "Mr. Mohammed Salman",
@@ -53,7 +53,7 @@ export const faculty: Member[] = [
     photo: "/assets/faculty/faculty-06.jpg",
     photoPosition: "50% 30%",
   },
-  // ref/faculty/22.jpg
+  // .local/source-material/ref/faculty/22.jpg
   {
     id: "faculty-07",
     name: "Professor Rahul Katarya",

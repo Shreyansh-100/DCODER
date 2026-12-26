@@ -1,25 +1,13 @@
 import { createServer } from "node:http";
-import { handleChat, type ChatEnv, type RateLimiter } from "./chat";
-// Local development only. Production uses Cloudflare's bound rate limiters.
-function localLimiter(limit: number): RateLimiter {
-  const counts = new Map<string, { count: number; until: number }>();
-  return {
-    async limit({ key }) {
-      const now = Date.now();
-      for (const [k, v] of counts) if (v.until < now) counts.delete(k);
-      const record = counts.get(key) ?? { count: 0, until: now + 60000 };
-      record.count++;
-      counts.set(key, record);
-      return { success: record.count <= limit };
-    },
-  };
-}
+import { handleChat, type ChatEnv } from "./chat.js";
+import { createRateLimiter } from "./rate-limit.js";
+
 const env: ChatEnv = {
   GEMINI_API_KEY: process.env.GEMINI_API_KEY,
   GEMINI_MODEL: process.env.GEMINI_MODEL,
   CHAT_ENABLED: process.env.CHAT_ENABLED ?? "false",
-  CHAT_RATE_LIMIT: localLimiter(6),
-  SITE_RATE_LIMIT: localLimiter(60),
+  CHAT_RATE_LIMIT: createRateLimiter(6),
+  SITE_RATE_LIMIT: createRateLimiter(60),
 };
 const server = createServer(async (req, res) => {
   if (req.url !== "/api/chat") {
@@ -48,7 +36,7 @@ const server = createServer(async (req, res) => {
     signal: abort.signal,
   } as RequestInit);
   try {
-    const response = await handleChat(request, env);
+    const response = await handleChat(request, env, req.socket.remoteAddress);
     res.writeHead(response.status, Object.fromEntries(response.headers));
     if (response.body) {
       const reader = response.body.getReader();

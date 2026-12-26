@@ -1,4 +1,4 @@
-import { openGeminiStream, terminalEvents, type Message } from "./gemini";
+import { openGeminiStream, terminalEvents, type Message } from "./gemini.js";
 
 export interface RateLimiter {
   limit(input: { key: string }): Promise<{ success: boolean }>;
@@ -95,6 +95,7 @@ export function createChatHandler(upstream: typeof fetch = fetch) {
   return async function chat(
     request: Request,
     env: ChatEnv,
+    clientIp = "anonymous",
   ): Promise<Response> {
     if (request.method !== "POST")
       return new Response(null, {
@@ -117,11 +118,10 @@ export function createChatHandler(upstream: typeof fetch = fetch) {
     if (!env.CHAT_RATE_LIMIT || !env.SITE_RATE_LIMIT)
       return error(503, "unavailable");
     try {
-      const ip = request.headers.get("cf-connecting-ip") ?? "anonymous";
       const key = await crypto.subtle.digest(
         "SHA-256",
         new TextEncoder().encode(
-          `${new Date().toISOString().slice(0, 10)}:${ip}`,
+          `${new Date().toISOString().slice(0, 10)}:${clientIp}`,
         ),
       );
       const client = Array.from(new Uint8Array(key), (v) =>

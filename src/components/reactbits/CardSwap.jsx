@@ -1,4 +1,4 @@
-// Adapted from React Bits CardSwap (David Haz). See THIRD_PARTY_NOTICES.md.
+// Adapted from React Bits CardSwap (David Haz). See docs/THIRD_PARTY_NOTICES.md.
 "use client";
 
 import {

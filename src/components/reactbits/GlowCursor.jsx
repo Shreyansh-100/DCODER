@@ -1,4 +1,4 @@
-// Adapted from public React Bits GlowCursor; see THIRD_PARTY_NOTICES.md.
+// Adapted from public React Bits GlowCursor; see docs/THIRD_PARTY_NOTICES.md.
 "use client";
 
 import { useEffect, useRef, useState } from "react";

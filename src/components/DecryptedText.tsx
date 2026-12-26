@@ -1,7 +1,7 @@
 import { useEffect, useRef } from "react";
 import { useReducedMotion } from "./hooks";
 // Focused adaptation of React Bits Decrypted Text's sequential reveal.
-// David Haz — MIT + Commons Clause. See THIRD_PARTY_NOTICES.md.
+// David Haz — MIT + Commons Clause. See docs/THIRD_PARTY_NOTICES.md.
 export function DecryptedText({
   text,
   duration = 1400,

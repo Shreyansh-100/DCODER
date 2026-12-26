@@ -1,4 +1,4 @@
-// React Bits LineSpiral, supplied by the user. MIT + Commons Clause; see THIRD_PARTY_NOTICES.md.
+// React Bits LineSpiral, supplied by the user. MIT + Commons Clause; see docs/THIRD_PARTY_NOTICES.md.
 "use client";
 
 import { useEffect, useRef, useState } from "react";

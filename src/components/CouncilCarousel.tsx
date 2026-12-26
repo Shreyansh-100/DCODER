@@ -4,7 +4,7 @@ import { useReducedMotion } from "./hooks";
 
 // Circular placement, critical spring and sampled momentum adapted from React
 // Bits CircularCarousel (David Haz, MIT + Commons Clause). The existing flat
-// member cards and dossier callback are retained. See THIRD_PARTY_NOTICES.md.
+// member cards and dossier callback are retained. See docs/THIRD_PARTY_NOTICES.md.
 export function CouncilCarousel({
   members,
   onSelect,
